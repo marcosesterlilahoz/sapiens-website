@@ -579,6 +579,12 @@ a.hero-tag:hover svg{transform:translateY(2px)}
 .contact-row{margin-top:28px}
 .site-foot{border-top:0}
 .site-foot .wrap{padding-top:clamp(36px,4vw,52px);padding-bottom:max(28px, env(safe-area-inset-bottom, 0px))}
+/* light tint between the white content boxes */
+:root{--page:#F2F4F8}
+html,body{background:var(--page)}
+.site-head{background:var(--page)}
+.site-head::after{background:linear-gradient(180deg,var(--page) 0%,rgba(242,244,248,0) 100%)}
+.hero{background:#fff}
 </style>
 </head>
 <body>
