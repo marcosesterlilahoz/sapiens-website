@@ -9,8 +9,8 @@ og='''<meta property="og:title" content="Sapiens | Robotics as a Service">
 <meta property="og:description" content="We buy proven robots from the world's leading manufacturers, install them on your line and run them for you. One monthly fee.">
 <meta property="og:url" content="https://sapiensrobotics.ai/">
 <link rel="canonical" href="https://sapiensrobotics.ai/">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 '''
 s=s.replace('</title>','</title>\n'+og,1)
 here=pathlib.Path(__file__).parent
