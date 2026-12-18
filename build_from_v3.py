@@ -5,8 +5,13 @@ s=src.read_text()
 s=s.replace('<title>Sapiens — Concept D</title>','<title>Sapiens | Robotics as a Service</title>',1)
 s=s.replace("document.title=name+' \\u2014 Concept D';","document.title=name+' | Robotics as a Service';")
 assert 'Concept D' not in s
+import re
+s,nd=re.subn(r'<meta name="description" content="[^"]*">','<meta name="description" content="Robotics as a Service. We deploy, operate and keep improving robots in your factory. You pay for the work by the hour.">',s,count=1)
+assert nd==1
 og='''<meta property="og:title" content="Sapiens | Robotics as a Service">
-<meta property="og:description" content="We buy proven robots from the world's leading manufacturers, install them on your line and run them for you. One monthly fee.">
+<meta property="og:description" content="Robotics as a Service. We deploy, operate and keep improving robots in your factory. You pay for the work by the hour.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <meta property="og:url" content="https://sapiensrobotics.ai/">
 <link rel="canonical" href="https://sapiensrobotics.ai/">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=4">
@@ -19,6 +24,9 @@ import shutil
 for d in (here, here.parent/'deploy-industries'):
     for f in ('favicon.png','apple-touch-icon.png'):
         shutil.copy(here.parent/'v3'/'icons'/f, d/f)
+    for f in ('robots.txt','404.html'):
+        shutil.copy(here.parent/'v3'/'extras'/f, d/f)
+shutil.copy(here.parent/'v3'/'extras'/'sitemap.xml', here/'sitemap.xml')
 # mirror for sapiens.industries: same page, own og:url (canonical stays on sapiensrobotics.ai)
 s2=s.replace('<meta property="og:url" content="https://sapiensrobotics.ai/">','<meta property="og:url" content="https://sapiens.industries/">')
 (here.parent/'deploy-industries'/'index.html').write_text(s2)

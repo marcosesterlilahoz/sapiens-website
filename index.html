@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sapiens | Robotics as a Service</title>
 <meta property="og:title" content="Sapiens | Robotics as a Service">
-<meta property="og:description" content="We buy proven robots from the world's leading manufacturers, install them on your line and run them for you. One monthly fee.">
+<meta property="og:description" content="Robotics as a Service. We deploy, operate and keep improving robots in your factory. You pay for the work by the hour.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <meta property="og:url" content="https://sapiensrobotics.ai/">
 <link rel="canonical" href="https://sapiensrobotics.ai/">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 
-<meta name="description" content="Robotics as a Service. We buy robots from the world's leading manufacturers, deploy them in your factory and run them for you.">
+<meta name="description" content="Robotics as a Service. We deploy, operate and keep improving robots in your factory. You pay for the work by the hour.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Sora:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -476,8 +478,7 @@ h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.025em}
   background:var(--hazard) top left/100% 6px no-repeat,radial-gradient(rgba(0,38,99,.12) 1px,transparent 1.6px) center/22px 22px,var(--panel);
   padding-top:clamp(44px,5.5vw,72px);padding-bottom:clamp(40px,5vw,64px)}
 
-/* contact: hazard tape along the top edge */
-.contact{background:repeating-linear-gradient(-45deg,var(--orange) 0 12px,var(--navy) 12px 24px) top left/100% 8px no-repeat,var(--navy)}
+.contact{background:var(--navy)}
 
 .sec-head{max-width:900px}
 .section{padding:clamp(32px,3.8vw,56px) 0}
@@ -573,7 +574,7 @@ a.hero-tag:hover svg{transform:translateY(2px)}
 .foot-sub[hidden]{display:none}
 /* slightly stronger outlines (founder: lines were too faint) */
 :root{--line2:#C3CBDA}
-/* compact footer: signature sits right under Book a site visit, no divider */
+/* compact footer: signature sits right under Start a pilot, no divider */
 .contact .wrap{padding-top:clamp(40px,4.6vw,64px);padding-bottom:0}
 .contact h2{margin-top:14px}
 .contact-row{margin-top:28px}
@@ -587,20 +588,46 @@ html,body{background:var(--page)}
 .hero{background:#fff}
 /* smallest phones: keep a gap between the logo and the button */
 @media (max-width:360px){.site-head .wrap{padding:0 8px 0 12px}.brand img{height:17px}.site-head .btn-sm{padding:0 11px;font-size:11.5px}}
+/* hero picture: Any robot (squares) */
+.stage canvas.any-robot{z-index:1;pointer-events:none}
+.bot-name{position:absolute;z-index:3;margin:0;transform:translateX(-50%);padding:7px 11px;border:1px solid var(--line2);border-radius:var(--r);background:rgba(255,255,255,.9);font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;pointer-events:none}
+/* hero: one grid of squares */
+.stage canvas.sq-base,.stage canvas.sq-top{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.stage canvas#cloud{display:none}
+/* contact: button and email on the right of the heading on desktop */
+@media (min-width:900px){.contact>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:end}.contact>.wrap>.eyebrow{grid-column:1/-1}.contact>.wrap>h2{grid-column:1}.contact>.wrap>.contact-row{grid-column:2;margin-top:0;padding-bottom:10px;justify-content:flex-end}}
+.logo-fly{position:fixed;inset:0;width:100vw;height:100vh;z-index:80;pointer-events:none}
+.bot-name{transition:opacity .4s}
+/* compact: robots section title and subtitle on one row; less space above each robot; short cards */
+@media (min-width:900px){.robots-sec .sec-head{max-width:none;display:flex;align-items:flex-end;justify-content:space-between;gap:48px}.robots-sec .sec-sub{margin:0;max-width:520px}}
+.bot{padding-top:2px}
+.bot-svg{max-width:180px}
+.aud-card h3{margin-top:18px}
+.aud-card > p{margin-top:6px}
+.bot-name{display:none!important}
+/* cards: big two-part title, short paragraph; robots heading text right next to the title */
+.aud-card h3{margin-top:20px;font-size:clamp(24px,2.3vw,32px);line-height:1.15;letter-spacing:-.03em}
+.aud-card h3 .lead{color:var(--orange);font-weight:600}
+.aud-card > p{margin-top:10px;max-width:560px}
+.aud-head{margin-bottom:0;gap:clamp(12px,1.1vw,18px)}
+.aud-head h3{margin:0;min-width:0;font-size:clamp(21px,2.06vw,32px)}
+@media(max-width:600px){.aud-head .data-icon{width:42px;height:42px}.aud-head .data-glyph{width:32px;height:32px}.aud-head h3{font-size:clamp(17px,5vw,21px)}}
+.robots-sec{padding-top:clamp(24px,2.6vw,40px)!important}
+@media (min-width:900px){.robots-sec .sec-head{justify-content:flex-start;align-items:center;gap:56px}.robots-sec .sec-head h2{white-space:nowrap}.robots-sec .sec-sub{max-width:480px;padding-left:28px;border-left:1px solid var(--line)}}
 </style>
 </head>
 <body>
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Sapiens home" data-brand-home><img data-brand-logo src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgLTEyIDMxNzEuNjggNTg0IiB3aWR0aD0iMzE3MS42OCIgaGVpZ2h0PSI1ODQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iU2FwaWVucyI+PHRpdGxlPlNhcGllbnM8L3RpdGxlPjxnIGZpbGw9IiMwMDI2NjMiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIi8+PHJlY3QgeD0iMTE1IiB5PSIwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIvPjxyZWN0IHg9IjIzMCIgeT0iMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiLz48cmVjdCB4PSIwIiB5PSIxMTUiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIi8+PHJlY3QgeD0iMCIgeT0iMjMwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIvPjxyZWN0IHg9IjExNSIgeT0iMjMwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIvPjxyZWN0IHg9IjIzMCIgeT0iMjMwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIvPjxyZWN0IHg9IjIzMCIgeT0iMzQ1IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIvPjxyZWN0IHg9IjAiIHk9IjQ2MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiLz48cmVjdCB4PSIxMTUiIHk9IjQ2MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiLz48cmVjdCB4PSIyMzAiIHk9IjQ2MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiLz48cGF0aCBkPSJNODAyLjU1IDU2MEw3NjMuMjMgNDE3Ljk5SDU5Ny4xNkw1NTguNjYgNTYwSDQ1Mi43NUw2MTAgMEg3NTYuMDJMOTE0LjA3IDU2MEg4MDIuNTVNNjgzLjgxIDEwMy41SDY3Ny4zOUw2MTUuNjIgMzMyLjE1SDc0NS41OUw2ODMuODEgMTAzLjVaTTk2My44MSA1NjBWMEgxMTc2LjQyQzEyMzAuOTggMCAxMjcyLjY5IDE1LjUxIDEzMDEuNTcgNDYuNTNDMTMzMC40NSA3Ny41NSAxMzQ0Ljg5IDExOS44MSAxMzQ0Ljg5IDE3My4zQzEzNDQuODkgMjI2Ljc4IDEzMzAuNDUgMjY5LjAzIDEzMDEuNTcgMzAwLjA1QzEyNzIuNjkgMzMxLjA3IDEyMzAuOTggMzQ2LjU5IDExNzYuNDIgMzQ2LjU5SDEwNjguOTFWNTYwSDk2My44MU0xMDY4LjkxIDI2MC43NEgxMTU0Ljc1QzExODMuMSAyNjAuNzQgMTIwMy40MyAyNTQuOTkgMTIxNS43MyAyNDMuNUMxMjI4LjA0IDIzMiAxMjM0LjE5IDIxMy42OCAxMjM0LjE5IDE4OC41NFYxNTguMDVDMTIzNC4xOSAxMzIuOTEgMTIyOC4wNCAxMTQuNTkgMTIxNS43MyAxMDMuMDlDMTIwMy40MyA5MS41OSAxMTgzLjEgODUuODQgMTE1NC43NSA4NS44NEgxMDY4LjkxVjI2MC43NFpNMTQxOS41MiA1NjBWNDgxLjM3SDE1NDUuNDdWNzguNjJIMTQxOS41MlYwSDE3NzUuNzNWNzguNjJIMTY0OS43OFY0ODEuMzdIMTc3NS43M1Y1NjBIMTQxOS41MlpNMTg4MC44MiA1NjBWMEgyMjM0LjY0Vjg2LjY1SDE5ODUuOTNWMjMyLjY2SDIyMjUuODJWMzE5LjMxSDE5ODUuOTNWNDczLjM1SDIyMzQuNjRWNTYwSDE4ODAuODJaTTI0MjMuMTggMTU4LjA1SDI0MTUuMTZWNTYwSDIzMjUuM1YwSDI0NTQuNDdMMjYwMS4yOSA0MDEuOTRIMjYwOS4zMlYwSDI2OTkuMTdWNTYwSDI1NzBMMjQyMy4xOCAxNTguMDVaTTI5NjMuMTMgNTY5LjYyQzI5MTQuOTkgNTY5LjYyIDI4NzMuOTMgNTYxLjMzIDI4MzkuOTYgNTQ0Ljc2QzI4MDYgNTI4LjE3IDI3NzguMzMgNTA2LjI1IDI3NTYuOTQgNDc4Ljk3TDI4MjAuMzEgNDEzLjE4QzI4NDEuMTcgNDM3LjI1IDI4NjMuNzcgNDU1LjAzIDI4ODguMTEgNDY2LjUzQzI5MTIuNDUgNDc4LjAzIDI5MzguNTIgNDgzLjc4IDI5NjYuMzQgNDgzLjc4QzI5OTguNDMgNDgzLjc4IDMwMjMuMDMgNDc2LjU2IDMwNDAuMTQgNDYyLjEzQzMwNTcuMjYgNDQ3LjY4IDMwNjUuODIgNDI2LjgyIDMwNjUuODIgMzk5LjU0QzMwNjUuODIgMzc3LjA4IDMwNTkuNCAzNjAuMDkgMzA0Ni41NiAzNDguNTlDMzAzMy43MiAzMzcuMDkgMzAxMi4wNiAzMjguOTQgMjk4MS41OCAzMjQuMTJMMjkyMi4yIDMxNC41QzI4NzAuMzIgMzA1LjQxIDI4MzMuNDIgMjg2LjU1IDI4MTEuNDkgMjU3Ljk0QzI3ODkuNTYgMjI5LjMzIDI3NzguNTkgMTk1LjQ5IDI3NzguNTkgMTU2LjQ0QzI3NzguNTkgMTAyLjk2IDI3OTUuOTggNjEuOTEgMjgzMC43NCAzMy4zQzI4NjUuNTEgNC42OCAyOTEzLjY1IC05LjYzIDI5NzUuMTYgLTkuNjNDMzAxOS4wMiAtOS42MyAzMDU2Ljg2IC0yLjY4IDMwODguNjggMTEuMjNDMzEyMC41IDI1LjEzIDMxNDYuMDUgNDQuMTIgMzE2NS4zMSA2OC4xOUwzMTAzLjUyIDEzMy45OEMzMDg4LjU0IDExNi4zMyAzMDcwLjYzIDEwMi4zIDMwNDkuNzcgOTEuODdDMzAyOC45MSA4MS40NCAzMDA0LjMgNzYuMjIgMjk3NS45NiA3Ni4yMkMyOTE0Ljk5IDc2LjIyIDI4ODQuNSAxMDEuMzYgMjg4NC41IDE1MS42M0MyODg0LjUgMTczLjAzIDI4OTAuOTIgMTg5LjM0IDI5MDMuNzYgMjAwLjU3QzI5MTYuNTkgMjExLjggMjkzOC41MiAyMjAuMDkgMjk2OS41NCAyMjUuNDRMMzAyOC4xMSAyMzUuODdDMzA3Ni43OCAyNDQuOTcgMzExMi44OSAyNjIuODkgMzEzNi40MSAyODkuNjRDMzE1OS45NSAzMTYuMzcgMzE3MS43MiAzNTAuNiAzMTcxLjcyIDM5Mi4zMkMzMTcxLjcyIDQxOC41MyAzMTY3LjE3IDQ0Mi40NiAzMTU4LjA4IDQ2NC4xM0MzMTQ4Ljk5IDQ4NS43OSAzMTM1LjYyIDUwNC41MSAzMTE3Ljk3IDUyMC4yOUMzMTAwLjMxIDUzNi4wNiAzMDc4LjUxIDU0OC4yMyAzMDUyLjU3IDU1Ni43OUMzMDI2LjYzIDU2NS4zNSAyOTk2LjgyIDU2OS42MiAyOTYzLjEzIDU2OS42MloiLz48L2c+PC9zdmc+" alt="Sapiens" width="543" height="100"></a>
+    <a class="brand" href="#top" aria-label="Sapiens home" data-brand-home><img data-brand-logo src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMC45IDUuNiIgd2lkdGg9IjEyMzYiIGhlaWdodD0iMjI0IiBmaWxsPSIjMDAyNjYzIj48cmVjdCB4PSIwLjAiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEuMTUiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIuMyIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMC4wIiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMC4wIiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxLjE1IiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyLjMiIHk9IjIuMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIuMyIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjAuMCIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMS4xNSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMi4zIiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0LjYiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjUuNzUiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYuOSIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNC42IiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNi45IiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNC42IiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI1Ljc1IiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2LjkiIHk9IjIuMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQuNiIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYuOSIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQuNiIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNi45IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5LjIiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEwLjM1IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMS41IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5LjIiIHk9IjEuMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMS41IiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOS4yIiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMC4zNSIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTEuNSIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOS4yIiB5PSIzLjQ1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOS4yIiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMy44IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNC45NSIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTYuMSIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTQuOTUiIHk9IjEuMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNC45NSIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTQuOTUiIHk9IjMuNDUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMy44IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNC45NSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTYuMSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTguNCIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTkuNTUiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIwLjciIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE4LjQiIHk9IjEuMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxOC40IiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxOS41NSIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjAuNyIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTguNCIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE4LjQiIHk9IjQuNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE5LjU1IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMC43IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMy4wIiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyNC4xNSIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjUuMyIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjMuMCIgeT0iMS4xNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI1LjMiIHk9IjEuMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMy4wIiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyNS4zIiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMy4wIiB5PSIzLjQ1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjUuMyIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIzLjAiIHk9IjQuNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI1LjMiIHk9IjQuNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI3LjYiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI4Ljc1IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyOS45IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyNy42IiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjcuNiIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjguNzUiIHk9IjIuMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI5LjkiIHk9IjIuMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI5LjkiIHk9IjMuNDUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyNy42IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyOC43NSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjkuOSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PC9zdmc+" alt="Sapiens" width="543" height="100"></a>
     <nav class="nav" aria-label="Main">
       <ul class="nav-links">
         <li><a href="#what">What we do</a></li>
         <li><a href="#about">About us</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a class="btn btn-primary btn-sm" href="#contact">Book a site visit</a>
+      <a class="btn btn-primary btn-sm" href="#contact">Start a pilot</a>
     </nav>
   </div>
 </header>
@@ -609,14 +636,14 @@ html,body{background:var(--page)}
   <section class="hero" id="top">
     <div class="stage" id="stage" aria-hidden="true"><canvas id="cloud"></canvas></div>
     <div class="gizmo" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M16 26V8M16 26l14 5M16 26l-9 7"/><path class="tip" d="M13.5 11 16 7l2.5 4M27 28.5l4 2.7-4.6 1.3M9.4 30.2l-2.8 3.4 4.4-.4"/><text x="16" y="5" text-anchor="middle">Z</text><text x="35" y="34">Y</text><text x="2" y="38">X</text></svg></div>
-    <a class="hero-tag" href="#contact"><i class="haz" aria-hidden="true"></i>Careers · Hiring technical outliers<svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1.5v9M2 6.5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="hero-tag" href="#contact">Careers · Hiring technical outliers<svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1.5v9M2 6.5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot"></span>Robotics as a Service</p>
         <h1><span>We put robots</span> <span>to work.</span></h1>
-        <p class="lede">We deploy, operate and keep improving robots in your factory. You pay for the work, by the month or by the hour.</p>
+        <p class="lede">We deploy, operate and keep improving robots in your factory. You pay for the work by the hour.</p>
         <div class="ctas">
-          <a class="btn btn-primary" href="#contact">Book a site visit</a>
+          <a class="btn btn-primary" href="#contact">Start a pilot</a>
           <a class="btn btn-ghost" href="#what">How it works
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1.5v9M2 6.5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
@@ -630,33 +657,22 @@ html,body{background:var(--page)}
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow">What we do</p>
-        <h2>Robots for factories. <span class="soft">Support for model makers.</span></h2>
+        <h2>Robots for factories&hellip; <span class="soft">and data for model providers.</span></h2>
       </header>
       <div class="aud">
         <article class="aud-card">
           <div class="aud-head">
             <div class="data-icon"><svg class="data-glyph" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><path d="M9 45V27l10 6v-6l10 6v-6l10 6V13h7v32Z"/><path class="ln" d="M5 45h46"/><rect x="14" y="37" width="5" height="4" rx=".8"/><rect x="24" y="37" width="5" height="4" rx=".8"/><rect x="34" y="37" width="5" height="4" rx=".8"/><rect class="ac" x="40.5" y="8" width="4" height="3" rx=".6"/></svg></div>
-            <p class="eyebrow">For factories and companies</p>
+            <h3><span class="lead">Factories:</span> Robots as a service.</h3>
           </div>
-          <h3>Robots as a service. <span class="soft">The jobs you can't staff.</span></h3>
           <p>No robotics team needed: we are your robotics team. We pick the right robot, deploy it on your line and run it, and it keeps getting better as models improve.</p>
         </article>
         <article class="aud-card">
           <div class="aud-head">
-            <div class="data-icon"><svg class="data-glyph" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
-            <path class="ln" d="M40.93 11.45 A21 21 0 1 1 15.07 11.45"/>
-            <path class="ln" d="M10.48 11.13 L15.07 11.45 L14.27 15.98"/>
-            <text x="28" y="10.6" text-anchor="middle">1 0 1</text>
-            <rect x="16.5" y="38.5" width="12" height="4.5" rx="1.2"/>
-            <rect x="34.5" y="37.5" width="5.5" height="5.5" rx="1"/>
-            <path class="ln" d="M22.5 36.5 L25.5 23 L37.2 26.5 M37.2 26.5 V30.5 M34.8 30.5 H39.6 M34.8 30.5 v3.4 M39.6 30.5 v3.4"/>
-            <circle cx="22.5" cy="36.5" r="2.3"/><circle cx="25.5" cy="23" r="2.2"/>
-            <g class="orbit" style="transform-origin:28px 28px"><circle class="ac" cx="28" cy="7" r="2"/></g>
-          </svg></div>
-            <p class="eyebrow">For robot makers and model labs</p>
+            <div class="data-icon"><svg class="data-glyph" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><path d="M27 12C22 9 15 11 14 17C9 18 8 25 11 28C8 32 10 39 15 40C16 45 23 47 27 44Z"/><path d="M29 12C34 9 41 11 42 17C47 18 48 25 45 28C48 32 46 39 41 40C40 45 33 47 29 44Z"/><path class="ln" d="M14 17C18 18 20 21 19 25M11 28C15 28 18 30 18 33M15 40C17 37 21 37 22 34M42 17C38 18 36 21 37 25M45 28C41 28 38 30 38 33M41 40C39 37 35 37 34 34"/><rect class="ac" x="35.6" y="23.6" width="3" height="3"/></svg></div>
+            <h3><span class="lead">Model providers:</span> Data from real work.</h3>
           </div>
-          <h3>Better models, <span class="soft">from the field.</span></h3>
-          <p>Deployment is the key to 99.99% reliability. We run robots in real factories, shift after shift, and help robot and model companies get there.</p>
+          <p>Deployment is the key to 99.99% reliability. The robots we deploy collect the data model providers need to get there.</p>
         </article>
       </div>
     </div>
@@ -687,7 +703,7 @@ html,body{background:var(--page)}
         <header class="sec-head">
           <h2 id="about-title">Who we are</h2>
         </header>
-        <p class="about-lede">We are an elite team building in stealth: mathematicians and Physics Olympiad medalists, with years at the world's top hedge funds, years sourcing hardware from Asia, and second-time, venture-backed founders who have led teams of 100+.</p>
+        <p class="about-lede">We are an elite team building in stealth: mathematicians and Physics Olympiad medalists, with years at the world's top hedge funds, years sourcing hardware from Asia, and second-time, venture-backed founders who have led teams of 150+ and raised millions. We love science and have slept on factory floors.</p>
       </div>
       <div class="about-logos">
         <p class="about-kicker" id="bg-title">Our background</p>
@@ -715,14 +731,14 @@ html,body{background:var(--page)}
     <p class="eyebrow">Contact</p>
     <h2>Put a robot on your line.</h2>
     <div class="contact-row">
-      <button class="btn btn-primary" type="button" id="visit">Book a site visit</button>
+      <button class="btn btn-primary" type="button" id="visit">Start a pilot</button>
       <span class="email" id="email" data-brand-email>hello@sapiensrobotics.ai</span>
       <span class="copied" id="copied" aria-live="polite"></span>
     </div>
   </div>
   <div class="site-foot">
     <div class="wrap">
-      <span class="foot-brand"><img data-brand-logo src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgLTEyIDMxNzEuNjggNTg0IiB3aWR0aD0iMzE3MS42OCIgaGVpZ2h0PSI1ODQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iU2FwaWVucyI+PHRpdGxlPlNhcGllbnM8L3RpdGxlPjxnIGZpbGw9IiNGRkZGRkYiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIi8+PHJlY3QgeD0iMTE1IiB5PSIwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIvPjxyZWN0IHg9IjIzMCIgeT0iMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiLz48cmVjdCB4PSIwIiB5PSIxMTUiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIi8+PHJlY3QgeD0iMCIgeT0iMjMwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIvPjxyZWN0IHg9IjExNSIgeT0iMjMwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIvPjxyZWN0IHg9IjIzMCIgeT0iMjMwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIvPjxyZWN0IHg9IjIzMCIgeT0iMzQ1IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIvPjxyZWN0IHg9IjAiIHk9IjQ2MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiLz48cmVjdCB4PSIxMTUiIHk9IjQ2MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiLz48cmVjdCB4PSIyMzAiIHk9IjQ2MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiLz48cGF0aCBkPSJNODAyLjU1IDU2MEw3NjMuMjMgNDE3Ljk5SDU5Ny4xNkw1NTguNjYgNTYwSDQ1Mi43NUw2MTAgMEg3NTYuMDJMOTE0LjA3IDU2MEg4MDIuNTVNNjgzLjgxIDEwMy41SDY3Ny4zOUw2MTUuNjIgMzMyLjE1SDc0NS41OUw2ODMuODEgMTAzLjVaTTk2My44MSA1NjBWMEgxMTc2LjQyQzEyMzAuOTggMCAxMjcyLjY5IDE1LjUxIDEzMDEuNTcgNDYuNTNDMTMzMC40NSA3Ny41NSAxMzQ0Ljg5IDExOS44MSAxMzQ0Ljg5IDE3My4zQzEzNDQuODkgMjI2Ljc4IDEzMzAuNDUgMjY5LjAzIDEzMDEuNTcgMzAwLjA1QzEyNzIuNjkgMzMxLjA3IDEyMzAuOTggMzQ2LjU5IDExNzYuNDIgMzQ2LjU5SDEwNjguOTFWNTYwSDk2My44MU0xMDY4LjkxIDI2MC43NEgxMTU0Ljc1QzExODMuMSAyNjAuNzQgMTIwMy40MyAyNTQuOTkgMTIxNS43MyAyNDMuNUMxMjI4LjA0IDIzMiAxMjM0LjE5IDIxMy42OCAxMjM0LjE5IDE4OC41NFYxNTguMDVDMTIzNC4xOSAxMzIuOTEgMTIyOC4wNCAxMTQuNTkgMTIxNS43MyAxMDMuMDlDMTIwMy40MyA5MS41OSAxMTgzLjEgODUuODQgMTE1NC43NSA4NS44NEgxMDY4LjkxVjI2MC43NFpNMTQxOS41MiA1NjBWNDgxLjM3SDE1NDUuNDdWNzguNjJIMTQxOS41MlYwSDE3NzUuNzNWNzguNjJIMTY0OS43OFY0ODEuMzdIMTc3NS43M1Y1NjBIMTQxOS41MlpNMTg4MC44MiA1NjBWMEgyMjM0LjY0Vjg2LjY1SDE5ODUuOTNWMjMyLjY2SDIyMjUuODJWMzE5LjMxSDE5ODUuOTNWNDczLjM1SDIyMzQuNjRWNTYwSDE4ODAuODJaTTI0MjMuMTggMTU4LjA1SDI0MTUuMTZWNTYwSDIzMjUuM1YwSDI0NTQuNDdMMjYwMS4yOSA0MDEuOTRIMjYwOS4zMlYwSDI2OTkuMTdWNTYwSDI1NzBMMjQyMy4xOCAxNTguMDVaTTI5NjMuMTMgNTY5LjYyQzI5MTQuOTkgNTY5LjYyIDI4NzMuOTMgNTYxLjMzIDI4MzkuOTYgNTQ0Ljc2QzI4MDYgNTI4LjE3IDI3NzguMzMgNTA2LjI1IDI3NTYuOTQgNDc4Ljk3TDI4MjAuMzEgNDEzLjE4QzI4NDEuMTcgNDM3LjI1IDI4NjMuNzcgNDU1LjAzIDI4ODguMTEgNDY2LjUzQzI5MTIuNDUgNDc4LjAzIDI5MzguNTIgNDgzLjc4IDI5NjYuMzQgNDgzLjc4QzI5OTguNDMgNDgzLjc4IDMwMjMuMDMgNDc2LjU2IDMwNDAuMTQgNDYyLjEzQzMwNTcuMjYgNDQ3LjY4IDMwNjUuODIgNDI2LjgyIDMwNjUuODIgMzk5LjU0QzMwNjUuODIgMzc3LjA4IDMwNTkuNCAzNjAuMDkgMzA0Ni41NiAzNDguNTlDMzAzMy43MiAzMzcuMDkgMzAxMi4wNiAzMjguOTQgMjk4MS41OCAzMjQuMTJMMjkyMi4yIDMxNC41QzI4NzAuMzIgMzA1LjQxIDI4MzMuNDIgMjg2LjU1IDI4MTEuNDkgMjU3Ljk0QzI3ODkuNTYgMjI5LjMzIDI3NzguNTkgMTk1LjQ5IDI3NzguNTkgMTU2LjQ0QzI3NzguNTkgMTAyLjk2IDI3OTUuOTggNjEuOTEgMjgzMC43NCAzMy4zQzI4NjUuNTEgNC42OCAyOTEzLjY1IC05LjYzIDI5NzUuMTYgLTkuNjNDMzAxOS4wMiAtOS42MyAzMDU2Ljg2IC0yLjY4IDMwODguNjggMTEuMjNDMzEyMC41IDI1LjEzIDMxNDYuMDUgNDQuMTIgMzE2NS4zMSA2OC4xOUwzMTAzLjUyIDEzMy45OEMzMDg4LjU0IDExNi4zMyAzMDcwLjYzIDEwMi4zIDMwNDkuNzcgOTEuODdDMzAyOC45MSA4MS40NCAzMDA0LjMgNzYuMjIgMjk3NS45NiA3Ni4yMkMyOTE0Ljk5IDc2LjIyIDI4ODQuNSAxMDEuMzYgMjg4NC41IDE1MS42M0MyODg0LjUgMTczLjAzIDI4OTAuOTIgMTg5LjM0IDI5MDMuNzYgMjAwLjU3QzI5MTYuNTkgMjExLjggMjkzOC41MiAyMjAuMDkgMjk2OS41NCAyMjUuNDRMMzAyOC4xMSAyMzUuODdDMzA3Ni43OCAyNDQuOTcgMzExMi44OSAyNjIuODkgMzEzNi40MSAyODkuNjRDMzE1OS45NSAzMTYuMzcgMzE3MS43MiAzNTAuNiAzMTcxLjcyIDM5Mi4zMkMzMTcxLjcyIDQxOC41MyAzMTY3LjE3IDQ0Mi40NiAzMTU4LjA4IDQ2NC4xM0MzMTQ4Ljk5IDQ4NS43OSAzMTM1LjYyIDUwNC41MSAzMTE3Ljk3IDUyMC4yOUMzMTAwLjMxIDUzNi4wNiAzMDc4LjUxIDU0OC4yMyAzMDUyLjU3IDU1Ni43OUMzMDI2LjYzIDU2NS4zNSAyOTk2LjgyIDU2OS42MiAyOTYzLjEzIDU2OS42MloiLz48L2c+PC9zdmc+" alt="Sapiens" width="543" height="100"><span class="foot-sub" data-brand-only="sapiens">Industries</span></span>
+      <span class="foot-brand"><img data-brand-logo src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMC45IDUuNiIgd2lkdGg9IjEyMzYiIGhlaWdodD0iMjI0IiBmaWxsPSIjRkZGRkZGIj48cmVjdCB4PSIwLjAiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEuMTUiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIuMyIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMC4wIiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMC4wIiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxLjE1IiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyLjMiIHk9IjIuMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIuMyIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjAuMCIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMS4xNSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMi4zIiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0LjYiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjUuNzUiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYuOSIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNC42IiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNi45IiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNC42IiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI1Ljc1IiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2LjkiIHk9IjIuMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQuNiIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYuOSIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQuNiIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNi45IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5LjIiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEwLjM1IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMS41IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5LjIiIHk9IjEuMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMS41IiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOS4yIiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMC4zNSIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTEuNSIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOS4yIiB5PSIzLjQ1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOS4yIiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMy44IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNC45NSIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTYuMSIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTQuOTUiIHk9IjEuMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNC45NSIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTQuOTUiIHk9IjMuNDUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMy44IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNC45NSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTYuMSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTguNCIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTkuNTUiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIwLjciIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE4LjQiIHk9IjEuMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxOC40IiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxOS41NSIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjAuNyIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTguNCIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE4LjQiIHk9IjQuNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE5LjU1IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMC43IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMy4wIiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyNC4xNSIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjUuMyIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjMuMCIgeT0iMS4xNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI1LjMiIHk9IjEuMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMy4wIiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyNS4zIiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMy4wIiB5PSIzLjQ1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjUuMyIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIzLjAiIHk9IjQuNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI1LjMiIHk9IjQuNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI3LjYiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI4Ljc1IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyOS45IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyNy42IiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjcuNiIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjguNzUiIHk9IjIuMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI5LjkiIHk9IjIuMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI5LjkiIHk9IjMuNDUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyNy42IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyOC43NSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjkuOSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PC9zdmc+" alt="Sapiens" width="543" height="100"><span class="foot-sub" data-brand-only="sapiens">Industries</span></span>
       <small>&copy; 2026 <span data-brand-name>Sapiens</span></small>
       <small class="etym" data-brand-only="sapiens">From Latin <i>sapere</i>: to taste, to know. We learn from the real world.</small>
     </div>
@@ -755,12 +771,12 @@ html,body{background:var(--page)}
     selectEmail();
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { flash('Email copied. Write to us to book.'); },
-          function () { flash('Email selected. Write to us to book.'); });
+        navigator.clipboard.writeText(text).then(function () { flash('Email copied. Write to us to start a pilot.'); },
+          function () { flash('Email selected. Write to us to start a pilot.'); });
         return;
       }
     } catch (e) {}
-    flash('Email selected. Write to us to book.');
+    flash('Email selected. Write to us to start a pilot.');
   });
 
   /* ---------- for the people who open the console ---------- */
@@ -785,6 +801,7 @@ html,body{background:var(--page)}
       'color:#002663;font:500 13px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace');
   } catch (e) {}
 
+  return; // the hero is now the grid of squares (script at the end of the page)
   /* ---------- hero: binary point cloud work cell ---------- */
   var stage = document.getElementById('stage');
   var canvas = document.getElementById('cloud');
@@ -828,6 +845,8 @@ html,body{background:var(--page)}
       x.fillText('\u03C0', 12 * 64 + 32, row * 64 + 33);
       x.font = (row ? '500' : '400') + ' 50px ' + MONO;
       ['A', 'T', 'G', 'C'].forEach(function (ch, j) { x.fillText(ch, (13 + j) * 64 + 32, row * 64 + 35); });
+      x.fillRect(18 * 64 + 17.0, row * 64 + 17.0, 30, 30);
+      x.lineWidth = 6; x.strokeStyle = color; x.strokeRect(17 * 64 + 20.0, row * 64 + 20.0, 24, 24);
     }
     return c;
   }
@@ -1051,7 +1070,7 @@ html,body{background:var(--page)}
   function trailAt(t, i) { var k = toXYZ(target(wrapT(t - i * TRAIL_DT))); return [k.x, k.y + LG - 0.15, k.z]; }
 
   /* --- background field: dense rows of 0/1 drifting sideways like a data stream --- */
-  var BG = { gap: 12, step: 6.5, size: 10, r: 18, alpha: 0.24 };
+  var BG = { gap: 11, step: 11, size: 10, r: 22, alpha: 0.30 };
   // discovery zones: 0 pi glyph, 1 digits of pi, 2 Fibonacci, 3 shuffling random digits
   var KINDS = [1, 0, 2, 3, 2, 4, 1, 0]; // ... 3 shuffling random digits, 4 DNA base pairs
   var PI_STR = '3.' + '31415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679821480865132823066470938446095505822317253594081284811174502841027019385211055596446229489549303819644288109756659334461284756482337867831652712019091456485669234603486104543266482133936072602491412737245870066063155881748815209209628292540917153643678925903600113305305488204665213841469519415116094330572703657595919530921861173819326117931051185480744623799627495673518857527248912279381830119491298336733624406566430860213949463952247371907021798609437027705392171762931767523846748184676694051320005681271452635608277857713427577896091736371787214684409012249534301465495853710507922796892589235420199561121290219608640344181598136297747713099605187072113499999983729780499510597317328160963185950244594553469083026425223082533446850352619311881710100031378387528865875332083814206171776691473035982534904287554687311595628638823537875937519577818577805321712268066130019278766111959092164201989380952572010654858632788659361533818279682303019520353018529689957736225994138912497217752834791315155748572424541506959508295331168617278558890750983817546374649393192550604009277016711390098488240128583616035637076601047101819429555961989467678374494482553797747268471040475346462080466842590694912933136770289891521047521620569660240580381501935112533824300355876402474964732639141992726042699227967823547816360093417216412199245863150302861829745557067498385054945885869269956909272107975093029553211653449872027559602364806654991198818347977535663698074265425278625518184175746728909777727938000816470600161452491921732172147723501414419735685481613611573525521334757418494684385233239073941433345477624168625189835694855620992192221842725502542568876717904946016534668049886272327917860857843838279679766814541009538837863609506800642251252051173929848960841284886269456042419652850222106611863067442786220391949450471237137869609563643719172874677646575739624138908658326459958133904780275900994657640789512694683983525957098258226205224894077267194782684826014769909026401363944374553050682034962524517493996514314298091906592509372216964615157098583874105978859597729754989301617539284681382686838689427741559918559252459539594310499725246808459872736446958486538367362226260991246080512438843904512441365497627807977156914359977001296160894416948685558484063534220722258284886481584560285060168427394522674676788952521385225499546667278239864565961163548862305774564980355936345681743241125150760694794510965960940252288797108931456691368672287489405601015033086179286809208747609178249385890097149096759852613655497818931297848216829989487226588048575640142704775551323796414515237462343645428584447952658678210511413547357395231134271661021359695362314429524849371871101457654035902799344037420073105785390621983874478084784896833214457138687519435064302184531910484810053706146806749192781911979399520614196634287544406437451237181921799983910159195618146751426912397489409071864942319615679452080951465502252316038819301420937621378559566389377870830390697920773467221825625996615014215030680384477345492026054146659252014974428507325186660021324340881907104863317346496514539057962685610055081066587969981635747363840525714591028970641401109712062804390397595156771577004203378699360072305587631763594218731251471205329281918261861258673215791984148488291644706095752706957220917567116722910981690915280173506712748583222871835209353965725121083579151369882091444210067510334671103141267111369908658516398315019701651511685171437657618351556508849099898599823873455283316355076479185358932261854896321329330898570642046752590709154814165498594616371802709819943099244889575712828905923233260972997120844335732654893823911932597463667305836041428138830320382490375898524374417029132765618093773444030707469211201913020330380197621101100449293215160842444859637669838952286847831235526582131449576857262433441893039686426243410773226978028073189154411010446823252716201052652272111660396665573092547110557853763466820653109896526918620564769312570586356620185581007293606598764861179104533488503461136576867532494416680396265797877185560845529654126654085306143444318586769751456614068007002378776591344017127494704205622305389945613140711270004078547332699390814546646458807972708266830634328587856983052358089330657574067954571637752542021149557615814002501262285941302164715509792592309907965473761255176567513575178296664547791745011299614890304639947132962107340437518957359614589019389713111790429782856475032031986915140287080859904801094121472213179476477726224142548545403321571853061422881375850430633217518297986622371721591607716692547487389866549494501146540628433663937900397692656721463853067360965712091807638327166416274888800786925602902284721040317211860820419000422966171196377921337575114959501566049631862947265473642523081770367515906735023507283540567040386743513622224771589150495309844489333096340878076932599397805419341447377441842631298608099888687413260472'.slice(1);
@@ -1217,7 +1236,7 @@ html,body{background:var(--page)}
     '  vec2 pc = gl_PointCoord;',
     '  float a;',
     '  if (uDot > 0.5) { a = 1.0 - smoothstep(0.3, 0.5, length(pc - 0.5)); }',
-    '  else { a = texture2D(uAtlas, vec2((vG + pc.x) / 32.0, 1.0 - (1.0 + pc.y) * 0.5)).a; }'
+    '  else { a = texture2D(uAtlas, vec2((17.0 + vG + pc.x) / 32.0, 1.0 - (1.0 + pc.y) * 0.5)).a; }'
   ].join('\n');
 
   var VS = [
@@ -1316,7 +1335,7 @@ html,body{background:var(--page)}
     'float cell(float k, float row, vec2 pc) { return texture2D(uAtlas, vec2((k + pc.x) / 32.0, 1.0 - (row + pc.y) * 0.5)).a; }',
     'void main(){',
     '  vec2 pc = gl_PointCoord;',
-    '  float base = cell(vG, 0.0, pc) * uAlpha * vA;',
+    '  float base = cell(17.0 + vG, 0.0, pc) * uAlpha * vA;',
     '  float code = floor(texture2D(uSeq, vSeqUV).r * 255.0 + 0.5);',
     '  float rev = cell(mix(vIdx, code, vTex), 1.0, pc) * 0.9;',
     '  float a = mix(base, rev, vHot);',
@@ -1511,7 +1530,7 @@ html,body{background:var(--page)}
   boxes.forEach(function (b) { probeSets.push({ o: b, p: probeSample(parts.parcel, 3) }); });
   var probeV = new THREE.Vector3();
   function overScene(x, y) {
-    if (!W || !H) return false;
+    return false; // the robot is drawn by the squares picture now
     var r2 = 11 * 11;
     for (var s = 0; s < probeSets.length; s++) {
       var set = probeSets[s], pts = set.p, M = set.o ? set.o.matrix : null;
@@ -1606,7 +1625,7 @@ html,body{background:var(--page)}
     bgMat.uniforms.uClock.value = reduce ? 0 : now;
     if (!reduce && hov.inside && !hov.over && hov.lx > -1e3) trailU[(hov.head + 31) % 32].z = now; // keep the reveal under a resting cursor
   }
-  function render() { renderer.render(scene, cam); }
+  function render() { statObj.visible = false; trail.visible = false; for (var ok in O) O[ok].visible = false; boxes[0].visible = boxes[1].visible = false; for (var mq = 0; mq < masks.length; mq++) masks[mq].m.visible = false; renderer.render(scene, cam); }
 
   // pointer
   if (!touch && !reduce) {
@@ -1748,6 +1767,381 @@ window.addEventListener("scroll",function(){if(window.scrollY<120)set(null);},{p
   if(!reduce){ var vis=false; new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(list);
     setInterval(function(){ if(!vis||document.hidden) return; bots.forEach(function(b){ var n=Math.ceil(b.cells.length*.03); for(var q=0;q<n;q++){var e=b.cells[(Math.random()*b.cells.length)|0]; e.g=e.g==='0'?'1':'0';} draw(b); }); },180); }
   var rt; addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(function(){ list.querySelectorAll('.bot-bits').forEach(function(c){c.remove();}); bots=[]; list.classList.remove('bits-on'); init(); },250);});
+})();
+</script>
+<script>
+/* hero: one grid of squares. The background is pale squares; the robot is the same squares lit up in navy.
+   Robots exchange squares along staggered paths, and each robot does a small action. */
+(function () {
+  'use strict';
+  var stage = document.getElementById('stage'), hero = stage && stage.closest('.hero'), heroIn = hero && hero.querySelector('.hero-in');
+  if (!stage || !hero) return;
+  var NAVY = [0, 38, 99], ORANGE = [255, 106, 19], FLASH = [88, 125, 205];
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function cl(x, a, b) { return x < a ? a : (x > b ? b : x); }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function hash(i, j) { var h = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return h - Math.floor(h); }
+  var GW = 44, GH = 34, K = 2, RW = GW * K, RH = GH * K;
+  function R(c, want, f) { if (c === want) f(); }
+  // each robot is drawn for an action phase ph in [0,1); ph = 0 is its rest pose (used for the morph)
+  function wave(ph) { return 0.5 - 0.5 * Math.cos(2 * Math.PI * ph); } // 0 -> 1 -> 0
+  function line(x, pts, lw) { x.lineWidth = lw; x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) x.lineTo(pts[i][0], pts[i][1]); x.stroke(); }
+  var ROBOTS = [
+    ['Humanoid', function (x, c, ph) { // proportions measured from an Optimus photo: narrow chest, thin waist, long legs, arms apart
+      var k = wave(ph), dip = Math.sin(ph * Math.PI) * 0.7;
+      function poly(p, d) { x.beginPath(); x.moveTo(p[0][0], p[0][1] + d); for (var i = 1; i < p.length; i++) x.lineTo(p[i][0], p[i][1] + d); x.closePath(); x.fill(); }
+      function M(p) { return p.map(function (q) { return [44 - q[0], q[1]]; }); }
+      var el = [lerp(17.5, 17.9, k), lerp(12.8, 12.4, k)], wr = [lerp(17.7, 20.3, k), lerp(18.6, 14.2, k)];
+      R(c, 'n', function () {
+        x.beginPath(); x.ellipse(22, 3 + dip, 1.4, 2.4, 0, 0, 7); x.fill();             // head
+        x.fillRect(21.5, 5.2 + dip, 1, 1.2);                                              // neck
+        poly([[19.2, 6.2], [24.8, 6.2], [25.4, 7], [25.1, 9.6], [24.4, 12.2], [24.1, 13.6], [19.9, 13.6], [19.6, 12.2], [18.9, 9.6], [18.6, 7]], dip); // chest
+        x.fillRect(20.5, 13.5 + dip, 3, 1.2);                                             // waist
+        poly([[19.3, 14.6], [24.7, 14.6], [24.5, 16.6], [22, 17.2], [19.5, 16.6]], dip);  // pelvis
+        var th = [[19.5, 16.2], [21.5, 16.2], [21.2, 23.4], [20, 23.4]], sh = [[20, 24.4], [21.1, 24.4], [20.95, 31.4], [20.15, 31.4]], ft = [[19.6, 31.3], [21.4, 31.3], [21.9, 32.6], [19.3, 32.6]];
+        poly(th, dip); poly(M(th), dip); poly(sh, dip * 0.4); poly(M(sh), dip * 0.4); poly(ft, 0); poly(M(ft), 0);
+        x.beginPath(); x.arc(20.6, 23.9 + dip * 0.7, 0.72, 0, 7); x.fill(); x.beginPath(); x.arc(23.4, 23.9 + dip * 0.7, 0.72, 0, 7); x.fill(); // knees
+        x.beginPath(); x.arc(18.2, 7.2 + dip, 0.8, 0, 7); x.fill(); x.beginPath(); x.arc(25.8, 7.2 + dip, 0.8, 0, 7); x.fill(); // shoulders
+        line(x, [[18.1, 7.6 + dip], [el[0], el[1] + dip]], 1.05); line(x, [[el[0], el[1] + dip], [wr[0], wr[1] + dip]], 0.9);
+        line(x, [[25.9, 7.6 + dip], [44 - el[0], el[1] + dip]], 1.05); line(x, [[44 - el[0], el[1] + dip], [44 - wr[0], wr[1] + dip]], 0.9);
+        x.beginPath(); x.ellipse(wr[0], wr[1] + 1 + dip, 0.5, 1, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(44 - wr[0], wr[1] + 1 + dip, 0.5, 1, 0, 0, 7); x.fill(); // hands
+      });
+      R(c, 'o', function () { x.fillRect(21.05, 2.5 + dip, 1.9, 0.6); if (k > 0.3) x.fillRect(20.2, 12.4 + dip + (1 - k) * 5, 3.6, 3); });
+    }],
+    ['Wheeled humanoid', function (x, c, ph) { // folding wheeled humanoid: the leg straightens and one arm places a box up high
+      var k = wave(ph), up = -1.3 * k, elb = [lerp(28.1, 30.4, k), lerp(14.6, 9.6 + up, k)], hand = [lerp(27.2, 32.6, k), lerp(19.6, 5.8 + up, k)];
+      function rr(x0, y0, w0, h0, r) { if (x.roundRect) { x.beginPath(); x.roundRect(x0, y0, w0, h0, r); x.fill(); } else x.fillRect(x0, y0, w0, h0); }
+      R(c, 'n', function () {
+        rr(15.4, 28.2, 13.2, 3.6, 1.2); x.fillRect(16.2, 31.6, 3.2, 1.8); x.fillRect(24.6, 31.6, 3.2, 1.8);
+        x.fillRect(20.4, 23 + up * 0.5, 3.2, 5.4 - up * 0.5); x.beginPath(); x.arc(22, 22.8 + up * 0.5, 1.75, 0, 7); x.fill();
+        x.fillRect(20.6, 17.4 + up, 2.8, 5.6 - up * 0.5);
+        rr(19.4, 16.4 + up, 5.2, 1.8, 0.7);
+        rr(17.8, 7.8 + up, 8.4, 8.8, 2.2);
+        x.beginPath(); x.arc(17.9, 9.2 + up, 1.3, 0, 7); x.fill(); x.beginPath(); x.arc(26.1, 9.2 + up, 1.3, 0, 7); x.fill();
+        x.fillRect(21.4, 5.8 + up, 1.2, 2.2); rr(20.1, 1.4 + up, 3.8, 4.6, 1.1);
+        line(x, [[17.6, 9.6 + up], [15.9, 14.6 + up], [16.8, 19.6 + up]], 1.35); line(x, [[16.2, 19.6 + up], [15.8, 21.2 + up]], 0.9); line(x, [[17.4, 19.6 + up], [17.8, 21.2 + up]], 0.9);
+        line(x, [[26.4, 9.6 + up], elb, hand], 1.35);
+      });
+      R(c, 'o', function () { x.fillRect(20.9, 2.8 + up, 2.2, 1); x.fillRect(hand[0] - 1.6, hand[1] + 0.4, 3.2, 2.8); });
+    }],
+    ['Industrial arm', function (x, c, ph) { // large industrial arm: swings a part from one side to the other
+      var a = -Math.sin(ph * Math.PI * 2) * 0.32;
+      R(c, 'n', function () {
+        x.fillRect(14, 30.4, 16, 2.6); x.beginPath(); x.moveTo(18, 25.5); x.lineTo(26, 25.5); x.lineTo(25.2, 30.4); x.lineTo(18.8, 30.4); x.closePath(); x.fill();
+        x.save(); x.translate(22, 23); x.rotate(a); x.translate(-22, -23);
+        x.fillRect(24.2, 21.4, 3.2, 2.8); line(x, [[22, 23], [16, 10]], 3.2); line(x, [[16, 10], [29, 7.6]], 2.4); line(x, [[29, 7.6], [30, 13]], 1.8);
+        x.beginPath(); x.arc(22, 23, 2.6, 0, 7); x.fill(); x.beginPath(); x.arc(16, 10, 2, 0, 7); x.fill(); x.beginPath(); x.arc(29, 7.6, 1.5, 0, 7); x.fill();
+        x.fillRect(27.6, 14.2, 1.6, 3); x.fillRect(31.4, 14.2, 1.6, 3); x.restore();
+      });
+      R(c, 'o', function () { x.save(); x.translate(22, 23); x.rotate(a); x.translate(-22, -23); x.fillRect(28.4, 17.2, 4.4, 4.4); x.restore(); });
+    }],
+    ['Quadruped', function (x, c, ph) { // four-legged robot dog: trots on the spot
+      var g = ph * Math.PI * 4, bob = Math.abs(Math.sin(g)) * -0.7;
+      function rr(x0, y0, w0, h0, r) { if (x.roundRect) { x.beginPath(); x.roundRect(x0, y0, w0, h0, r); x.fill(); } else x.fillRect(x0, y0, w0, h0); }
+      R(c, 'n', function () {
+        rr(8, 12 + bob, 26, 6.4, 2.2); rr(31.5, 13.4 + bob, 5.6, 3.6, 1.2);
+        [[11, 0], [15, 1], [27.5, 1], [31.5, 0]].forEach(function (p) {
+          var sw = Math.sin(g + p[1] * Math.PI) * 2.4, lift = Math.max(0, Math.cos(g + p[1] * Math.PI)) * 1.5, hip = [p[0], 18 + bob], knee = [p[0] - 2.6 + sw * 0.5, 24 + bob - lift * 0.4], foot = [p[0] + sw, 30.6 - lift];
+          line(x, [hip, knee], 2.6); line(x, [knee, foot], 1.8); x.beginPath(); x.arc(foot[0], foot[1] + 0.6, 1.05, 0, 7); x.fill();
+        });
+      });
+      R(c, 'o', function () { x.fillRect(34.4, 14.4 + bob, 2, 1.2); });
+    }]
+  ];
+
+  var rc = document.createElement('canvas'); rc.width = RW; rc.height = RH;
+  var rx = rc.getContext('2d', { willReadFrequently: true });
+  // Mechanical highlights follow the pose and stay inside the silhouette.
+  function panels(x,k,ph) {
+    var light='#ccc', mid='#777', ink='#000', lift=wave(ph);
+    x.save(); x.globalCompositeOperation='source-atop'; x.lineCap='round';
+    function plate(a,b,w,h,c){x.fillStyle=c;x.fillRect(a,b,w,h)}
+    function inset(a,b,w,c){x.strokeStyle=c;line(x,[a,b],w)}
+    function hub(a,b,r){
+      x.beginPath();x.arc(a,b,r,0,Math.PI*2);x.fillStyle=ink;x.fill();
+      x.beginPath();x.arc(a,b,r*.64,0,Math.PI*2);x.strokeStyle=light;x.lineWidth=.85;x.stroke();
+    }
+    if(k===0){
+      x.translate(0,Math.sin(ph*Math.PI)*.7);
+      plate(19.65,7.35,4.7,2.1,light);plate(20.3,9.45,3.4,1.35,mid);
+      plate(20.6,13.55,2.8,1.1,mid);
+      inset([20.45,17.4],[20.6,21.8],.8,mid);inset([23.55,17.4],[23.4,21.8],.8,mid);
+    }else if(k===1){
+      var up=-1.3*lift;
+      plate(16.6,29.3,10.8,1.35,light);plate(21.3,19+up,1.4,7,mid);
+      plate(18.9,9+up,6.2,4.3,light);plate(19.5,13.3+up,5,1.5,mid);
+      hub(22,22.8+up*.5,1.7);
+    }else if(k===2){
+      plate(15,31.2,14,.9,mid);plate(19.5,26.8,5,2.6,light);
+      x.translate(22,23);x.rotate(-Math.sin(ph*Math.PI*2)*.32);x.translate(-22,-23);
+      inset([22,23],[16,10],1.65,light);inset([16,10],[29,7.6],1.14,light);
+      inset([29,7.6],[30,13],.8,mid);
+      hub(22,23,2.65);hub(16,10,2.05);hub(29,7.6,1.5);
+    }else{
+      var g=ph*Math.PI*4,bob=-.7*Math.abs(Math.sin(g));
+      plate(9.4,13.25+bob,23,3.6,light);plate(16,16.85+bob,11,1,mid);
+      for(var i=0;i<4;i++)plate(19+1.5*i,14+bob,.65,1.8,ink);
+      [[11,0],[15,1],[27.5,1],[31.5,0]].forEach(function(pt){
+        var a=g+pt[1]*Math.PI,sw=Math.sin(a)*2.4,h=Math.max(0,Math.cos(a))*1.5;
+        var knee=[pt[0]-2.6+sw*.5,24+bob-h*.4];
+        inset([pt[0],18+bob],knee,1.2,light);
+        inset(knee,[pt[0]+sw,30.6-h],.72,mid);
+        hub(pt[0],17.5+bob,1.7);
+      });
+    }
+    x.restore();
+  }
+  function raster(k, ph) { // -> map 'x,y' -> 1 navy | 2 orange
+    var out = {};
+    ['n', 'o'].forEach(function (col) {
+      rx.setTransform(1, 0, 0, 1, 0, 0); rx.clearRect(0, 0, RW, RH); rx.setTransform(K, 0, 0, K, 0, 0);
+      rx.fillStyle = '#000'; rx.strokeStyle = '#000'; rx.lineCap = 'round'; rx.lineJoin = 'round'; rx.globalAlpha = 1;
+      ROBOTS[k][1](rx, col, ph);
+      if(col==='n') panels(rx,k,ph);
+      var d = rx.getImageData(0, 0, RW, RH).data;
+      for (var i = 0; i < RW * RH; i++) if (d[i * 4 + 3] > 120) out[(i % RW) + ',' + ((i / RW) | 0)] = col === 'o' ? 2 : d[i*4]>165 ? 4 : d[i*4]>60 ? 3 : 1;
+    });
+    return out;
+  }
+  var REST = ROBOTS.map(function (r, k) { return raster(k, 0); });
+
+  var base = document.createElement('canvas'), top = document.createElement('canvas');
+  base.className = 'sq-base'; top.className = 'sq-top';
+  [base, top].forEach(function (c) { c.setAttribute('aria-hidden', 'true'); stage.appendChild(c); });
+  var label = document.createElement('p'); label.className = 'bot-name'; hero.appendChild(label);
+  var bx = base.getContext('2d'), tx = top.getContext('2d');
+  var w = 0, h = 0, P = 8, S = 7, gx0 = 0, gy0 = 0, I0 = 0, J0 = 0, cols = 0, rows = 0, textX = 0;
+
+  function textRight() {
+    var rs = stage.getBoundingClientRect(), m = 0;
+    [].forEach.call(hero.querySelectorAll('.hero-copy h1 span, .hero-copy .lede'), function (el) {
+      try { var r = document.createRange(); r.selectNodeContents(el); m = Math.max(m, r.getBoundingClientRect().right - rs.left); } catch (e) {}
+    });
+    return m || w * 0.45;
+  }
+  function fadeAt(x, y) { // keep the squares quiet behind the text
+    if (window.innerWidth > 900) return 0.35 + 0.65 * cl((x - textX + 60) / 160, 0, 1);
+    return 0.3 + 0.7 * cl((y - (h - (parseFloat(getComputedStyle(heroIn).paddingBottom) || 320)) + 30) / 80, 0, 1);
+  }
+  function layout() {
+    var r = stage.getBoundingClientRect(); w = r.width; h = r.height; if (!w || !h) return false;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    [base, top].forEach(function (c) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); });
+    bx.setTransform(dpr, 0, 0, dpr, 0, 0); tx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    textX = textRight();
+    var x0, y0, bw, bh;
+    if (window.innerWidth > 900) { x0 = Math.max(textX + 40, w * 0.44); bw = w - x0 - 40; y0 = h * 0.12; bh = h * 0.68; }
+    else { var pb = parseFloat(getComputedStyle(heroIn).paddingBottom) || 320; x0 = w * 0.1; bw = w * 0.8; y0 = h - pb + 8; bh = pb - 124; }
+    P = Math.min(bw / RW, bh / RH); S = P / 1.15;
+    var ox = x0 + (bw - RW * P) / 2, oy = y0 + (bh - RH * P) / 2;
+    gx0 = ox - Math.ceil(ox / P) * P; gy0 = oy - Math.ceil(oy / P) * P;
+    I0 = Math.round((ox - gx0) / P); J0 = Math.round((oy - gy0) / P);
+    cols = Math.ceil((w - gx0) / P); rows = Math.ceil((h - gy0) / P);
+    // the pale field
+    bx.clearRect(0, 0, w, h);
+    for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
+      var px = gx0 + i * P, py = gy0 + j * P, f = fadeAt(px, py), v = hash(i, j);
+      if (v < 0.36) { bx.fillStyle = 'rgba(169,194,230,' + (0.36 * f).toFixed(3) + ')'; bx.fillRect(px, py, S, S); }
+      else { bx.strokeStyle = 'rgba(169,194,230,' + (0.30 * f).toFixed(3) + ')'; bx.lineWidth = 1; bx.strokeRect(px + 0.5, py + 0.5, S - 1, S - 1); }
+    }
+    var hr = hero.getBoundingClientRect();
+    label.style.left = (r.left - hr.left + ox + RW * P / 2) + 'px';
+    label.style.top = (r.top - hr.top + oy + RH * P + Math.max(14, P * 3)) + 'px';
+    return true;
+  }
+  var mouse = { x: -1e4, y: -1e4 };
+  window.addEventListener('pointermove', function (e) { var r = top.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }, { passive: true });
+  document.addEventListener('pointerleave', function () { mouse.x = mouse.y = -1e4; });
+  window.addEventListener('touchend', function () { mouse.x = mouse.y = -1e4; }, { passive: true });
+
+  function cell(i, j, rgb, a) { tx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a.toFixed(3) + ')'; tx.fillRect(gx0 + i * P, gy0 + j * P, S, S); }
+  // discovery zones: the field is split into 8 zones; each one hides a different sequence
+  var PI = '3.314159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651328230664709384460955058223172535940812848111745028410270193852110555964462294895493038196442881097566593344612847564823378678316527120190914564856692346034861045432664821339360726024914127372458700660631558817488152092096282925409171536436789259036001133053054882046652138414695194151160943305727036575959195309218611738193261179310511854807446237996274956735188575272489122793818301194912983367336244065664308602139494639522473719070217986094370277053921717629317675238467481846766940513200056812714526356082778577134275778960917363717872146844090122495343014654958537105079227968925892354201995611212902196086403441815981362977477130996051870721134999999837297804995105973173281609631859502445945534690830264252230825334468503526193118817101000313783875288658753320838142061717766914730359825349042875546873115956286388235378759375195778185778053217122680661300192787661119590921642019893809525720106548586327886593615338182796823030195203530185296899577362259941389124972177528347913151557485724245415069595082953311686172785588907509838175463746493931925506040092770167113900984882401285836160356370766010471018194295559619894676783744944825537977472684710404753464620804668425906949129331367702898915210475216205696602405803815019351125338243003558764024749647326391419927260426992279678235478163600934172164121992458631503028618297455570674983850549458858692699569092721079750930295532116534498720275596023648066549911988183479775356636980742654252786255181841757467289097777279380008164706001614524919217321721477235014144197356854816136115735255213347574184946843852332390739414333454776241686251898356948556209921922218427255025425688767179049460165346680498862723279178608578438382796797668145410095388378636095068006422512520511739298489608412848862694560424196528502221066118630674427862203919494504712371378696095636437191728746776465757396241389086583264599581339047802759009946576407895126946839835259570982582262052248940772671947826848260147699090264013639443745530506820349625245174939965143142980919065925093722169646151570985838741059788595977297549893016175392846813826868386894277415599185592524595395943104997252468084598727364469584865383673622262609912460805124388439045124413654976278079771569143599770012961608944169486855584840635342207222582848864815845602850601684273945226746767889525213852254995466672782398645659611635488623057745649803559363456817432411251507606947945109659609402522887971089314566913686722874894056010150330861792868092087476091782493858900971490967598526136554978189312978482168299894872265880485756401427047755513237964145152374623436454285844479526586782105114135473573952311342716610213596953623144295248493718711014576540359027993440374200731057853906219838744780847848968332144571386875194350643021845319104848100537061468067491927819119793995206141966342875444064374512371819217999839101591956181467514269123974894090718649423196';
+  var FIB = (function () { function add(a, b) { var r = '', c = 0, i = a.length - 1, j = b.length - 1; while (i >= 0 || j >= 0 || c) { var s = (i >= 0 ? +a.charAt(i--) : 0) + (j >= 0 ? +b.charAt(j--) : 0) + c; r = (s % 10) + r; c = s > 9 ? 1 : 0; } return r; } var a = '1', b = '1', out = '1 1'; while (out.length < 3000) { var c2 = add(a, b); out += ' ' + c2; a = b; b = c2; } return out; })();
+  var HIRE = ''; 'WE ARE HIRING '.split('').forEach(function (ch) { HIRE += ('0000000' + ch.charCodeAt(0).toString(2)).slice(-8); });
+  var KINDS = ['pi', 'bin', 'fib', 'sym', 'dna', 'rnd', 'bin', 'pi'], DNA = 'ATGC', PAIR = { A: 'T', T: 'A', G: 'C', C: 'G' };
+  function glyph(i, j, t) {
+    var zc = Math.max(1, Math.ceil(cols / 4)), zr = Math.max(1, Math.ceil(rows / 2));
+    var zx = cl(Math.floor((i + 3 * Math.sin(j * 0.2)) / zc), 0, 3), zy = cl(Math.floor((j + 2 * Math.sin(i * 0.05)) / zr), 0, 1);
+    var kind = KINDS[zy * 4 + zx], li = i - zx * zc, lj = j - zy * zr, k = Math.max(0, lj * zc + li);
+    if (kind === 'pi') return PI.charAt(k % PI.length);
+    if (kind === 'fib') { var f = FIB.charAt(k % FIB.length); return f === ' ' ? '' : f; }
+    if (kind === 'sym') return '\u03C0';
+    if (kind === 'rnd') return String(Math.floor(hash(i + Math.floor(t * 12) * 7.13, j) * 10));
+    if (kind === 'dna') { var top = DNA.charAt(Math.floor(hash(i, lj - (lj % 2)) * 4)); return lj % 2 ? PAIR[top] : top; }
+    if (lj === Math.floor(zr * 0.55)) return HIRE.charAt(((li % HIRE.length) + HIRE.length) % HIRE.length); // the hidden row
+    return hash(i * 3.1, j * 1.7) < 0.5 ? '0' : '1';
+  }
+  var trail = [], TRAIL_T = 0.45, robotNow = {}, t0 = 0;
+  window.addEventListener('pointermove', function (e) { var r = top.getBoundingClientRect(); var x = e.clientX - r.left, y = e.clientY - r.top; if (x < 0 || y < 0 || x > w || y > h) return; trail.push({ x: x, y: y, t: (performance.now() - (t0 || performance.now())) / 1000 }); if (trail.length > 40) trail.shift(); }, { passive: true });
+  window.addEventListener('touchmove', function (e) { var tt = e.touches[0]; if (!tt) return; var r = top.getBoundingClientRect(); trail.push({ x: tt.clientX - r.left, y: tt.clientY - r.top, t: (performance.now() - (t0 || performance.now())) / 1000 }); if (trail.length > 40) trail.shift(); }, { passive: true });
+  var tw = []; // twinkles: squares that light up and fade on their own
+  var HOLD = 4.8, MOV = 1.65, ACT = 3.6, shown = -1, lastT = 0;
+  var MODE = null, INTRO = (MODE && !reduce) ? 0 : 0, BUILD = (MODE && !reduce) ? 0 : 0;
+  function draw(t) {
+    var n = ROBOTS.length, cyc = HOLD + MOV, k = Math.floor(t / cyc) % n, ph = t % cyc;
+    tx.clearRect(0, 0, w, h);
+    // twinkles across the field
+    if (!reduce) { var add = Math.min(6, Math.round((t - lastT) * 40)); for (var q = 0; q < add; q++) tw.push({ i: (Math.random() * cols) | 0, j: (Math.random() * rows) | 0, t0: t }); }
+    lastT = t;
+    tw = tw.filter(function (o) { var age = t - o.t0; if (age > 1.6) return false; var f = fadeAt(gx0 + o.i * P, gy0 + o.j * P); cell(o.i, o.j, NAVY, Math.sin(age / 1.6 * Math.PI) * 0.22 * f); return true; });
+    // the cursor: a small circle where squares turn into characters, with a soft halo; a short trail
+    trail = trail.filter(function (o) { return !o.still && t - o.t < TRAIL_T; });
+    if (!reduce && mouse.x >= 0 && mouse.x < w && mouse.y >= 0 && mouse.y < h)
+      trail.push({x:mouse.x, y:mouse.y, t:t, still:true});
+    if (trail.length) {
+      var hot = {}, CORE = 3.2, HALO = 5.6;
+      for (var q2 = 0; q2 < trail.length; q2++) { var o2 = trail[q2], age = (t - o2.t) / TRAIL_T, ci = Math.round((o2.x - gx0) / P), cj = Math.round((o2.y - gy0) / P), Rh = Math.ceil(HALO);
+        for (var dj = -Rh; dj <= Rh; dj++) for (var di = -Rh; di <= Rh; di++) { var dd = Math.sqrt(di * di + dj * dj); if (dd > HALO) continue; var v = (dd <= CORE ? 1 : 1 - (dd - CORE) / (HALO - CORE)) * (1 - age), kk = (ci + di) + ',' + (cj + dj); if (!(hot[kk] >= v)) hot[kk] = v; } }
+      tx.textAlign = 'center'; tx.textBaseline = 'middle'; tx.font = '500 ' + (P * 1.05).toFixed(1) + 'px "Geist Mono", "IBM Plex Mono", ui-monospace, monospace';
+      for (var hk in hot) { var hv = hot[hk]; if (hv < 0.06) continue; var hp = hk.split(','), hi = +hp[0], hj = +hp[1];
+        if (robotNow[(hi - I0) + ',' + (hj - J0)]) continue;
+        var px = gx0 + hi * P, py = gy0 + hj * P;
+        if (hv > 0.55) { var ch = glyph(hi, hj, t); tx.fillStyle = 'rgba(255,255,255,' + Math.min(1, hv * 1.3).toFixed(3) + ')'; tx.fillRect(px - 0.5, py - 0.5, S + 1, S + 1); if (ch) { tx.fillStyle = 'rgba(0,38,99,' + (0.35 + 0.65 * hv).toFixed(3) + ')'; tx.fillText(ch, px + S / 2, py + S / 2 + P * 0.04); } }
+        else cell(hi, hj, NAVY, hv * 0.28); // the halo
+      }
+    }
+    // the robot, after the logo intro
+    var tt = t - INTRO;
+    if (tt < 0) { intro(t); return; }
+    if (BUILD && tt < BUILD) { label.style.opacity = 1; robotNow = REST[0]; trans({}, REST[0], tt / BUILD); if (shown !== 0) { shown = 0; label.textContent = ROBOTS[0][0]; } return; }
+    tt -= BUILD; label.style.opacity = 1;
+    k = Math.floor(tt / cyc) % n; ph = tt % cyc;
+    var A = REST[k], B = REST[(k + 1) % n], key;
+    if (ph < HOLD) {
+      if (shown !== k) { shown = k; label.textContent = ROBOTS[k][0]; }
+      var aph = cl((ph - 0.5) / ACT, 0, 1), cur = (!reduce && aph > 0 && aph < 1) ? raster(k, aph) : A;
+      robotNow = cur; drawMap(cur);
+      return;
+    }
+    var u = (ph - HOLD) / MOV;
+    robotNow = u < 0.5 ? A : B;
+    if (u > 0.5 && shown !== (k + 1) % n) { shown = (k + 1) % n; label.textContent = ROBOTS[shown][0]; }
+    trans(A, B, u);
+  }
+  function rcell(i, j, rgb, a, scale) { // a robot square; near the cursor it is pushed away and flickers
+    var px = gx0 + i * P, py = gy0 + j * P;
+    if (!reduce && mouse.x > -1e3) { var dx = px + S / 2 - mouse.x, dy = py + S / 2 - mouse.y, d = Math.sqrt(dx * dx + dy * dy), Rp = P * 6.5;
+      if (d < Rp && d > 0.01) { var f = 1 - d / Rp; f = f * f; var j2 = hash(i + Math.floor(lastT * 14), j); px += dx / d * f * P * 2.6 + (j2 - 0.5) * f * P; py += dy / d * f * P * 2.6 + (hash(j, i + Math.floor(lastT * 14)) - 0.5) * f * P; if (f > 0.45 && j2 > 0.6) rgb = FLASH; } }
+    var size = S * (scale == null ? 1 : scale), pad = (S - size) / 2;
+    tx.globalAlpha = a;
+    tx.fillStyle = rgb === NAVY ? '#002663' : rgb === ORANGE ? '#FF6A13' : 'rgb(88,125,205)';
+    tx.fillRect(px + pad, py + pad, size, size);
+    tx.globalAlpha = 1;
+  }
+  function squares(m) {
+    return Object.keys(m).map(function(key) {
+      var xy = key.split(','), x = +xy[0], y = +xy[1], hot = m[key] === 2;
+      var tone=m[key];
+      return {x:x,y:y,color:hot ? ORANGE : NAVY,
+        scale:tone===4 ? .47 : tone===3 ? .73 : 1,
+        alpha:tone===4 ? .82 : tone===3 ? .90 : 1};
+    }).sort(function(a,b){return a.y-b.y || a.x-b.x});
+  }
+  function drawMap(m) {
+    squares(m).forEach(function(p){rcell(I0+p.x,J0+p.y,p.color,p.alpha,p.scale)});
+  }
+  // Match by vertical position. Unpaired cells grow from, or shrink into, their nearest rank.
+  var flight;
+  function trans(A,B,u) {
+    if (!flight || flight.source !== A) {
+      var a = squares(A), b = squares(B), n = Math.max(a.length,b.length), pairs=[];
+      for (var i=0; i<n; i++) {
+        var ai=Math.floor(i*a.length/n), bi=Math.floor(i*b.length/n);
+        var p=a[ai] || b[bi], q=b[bi] || p;
+        pairs.push({p:p,q:q,appear:!a.length || (i>0 && ai===Math.floor((i-1)*a.length/n)),
+          vanish:i>0 && bi===Math.floor((i-1)*b.length/n),
+          lag:.21*hash(i,7),dx:14*(hash(i,2)-.5),dy:11*(hash(i,9)-.5)});
+      }
+      flight={source:A, pairs:pairs};
+    }
+    flight.pairs.forEach(function(r) {
+      var t=cl((u-r.lag)/.79,0,1), v=t*t*(3-2*t), arc=Math.sin(Math.PI*v);
+      var p=r.p, q=r.q, size=(r.appear?v:r.vanish?1-v:1)*(1-.32*arc);
+      if (size<.02) return;
+      var x=lerp(p.x,q.x,v)+arc*(r.dx+(RH/2-p.y)*.28);
+      var y=lerp(p.y,q.y,v)+arc*(r.dy+(p.x-RW/2)*.24);
+      rcell(I0+x,J0+y,v<.5?p.color:q.color,lerp(p.alpha,q.alpha,v)*(1-.30*arc),size*lerp(p.scale,q.scale,v));
+    });
+  }
+  // ---------- logo intro ----------
+  var SB = Math.round(11 * K / 2), SG = Math.round(2 * K / 2), SX = Math.round((RW - (3 * SB + 2 * SG)) / 2), SY = Math.round((RH - (5 * SB + 4 * SG)) / 2);
+  var SROWS = ['111', '100', '111', '001', '111'], SQ = [], SMAP = {};
+  SROWS.forEach(function (row, r) { for (var c = 0; c < 3; c++) if (row.charAt(c) === '1') { SQ.push([c, r]); for (var yy = 0; yy < SB; yy++) for (var xx = 0; xx < SB; xx++) SMAP[(SX + c * (SB + SG) + xx) + ',' + (SY + r * (SB + SG) + yy)] = 1; } });
+  var logoImg = document.querySelector('.site-head .brand img');
+  if (MODE && !reduce && logoImg) { logoImg.style.opacity = 0; logoImg.style.transition = 'opacity .5s'; label.style.opacity = 0; }
+  var fly = null;
+  function headerS() { var r = logoImg.getBoundingClientRect(), q = r.height / 5.6; return SQ.map(function (s) { return [r.left + s[0] * q * 1.15, r.top + s[1] * q * 1.15, q]; }); }
+  function intro(t) {
+    label.style.opacity = 0;
+    if (MODE === 'becomes') {
+      if (t < 0.9) { robotNow = SMAP; trans({}, SMAP, t / 0.9); return; }
+      if (t < 1.5) { robotNow = SMAP; drawMap(SMAP); if (logoImg) logoImg.style.opacity = 1; return; }
+      robotNow = REST[0]; trans(SMAP, REST[0], (t - 1.5) / 0.9); return;
+    }
+    if (MODE === 'fly') {
+      if (t < 0.9) { robotNow = SMAP; trans({}, SMAP, t / 0.9); return; }
+      if (t < 1.15) { robotNow = SMAP; drawMap(SMAP); return; }
+      robotNow = {};
+      if (!fly) { // start the flight on an overlay above the header
+        var sr = stage.getBoundingClientRect(), from = SQ.map(function (s) { return [sr.left + gx0 + (I0 + SX + s[0] * (SB + SG)) * P, sr.top + gy0 + (J0 + SY + s[1] * (SB + SG)) * P, SB * P - (P - S)]; });
+        var c = document.createElement('canvas'); c.className = 'logo-fly'; document.body.appendChild(c);
+        var dpr = Math.min(window.devicePixelRatio || 1, 2); c.width = innerWidth * dpr; c.height = innerHeight * dpr; var cx = c.getContext('2d'); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        fly = { c: c, cx: cx, from: from, to: headerS() };
+      }
+      var u = cl((t - 1.15) / 0.75, 0, 1); fly.cx.clearRect(0, 0, innerWidth, innerHeight); fly.cx.fillStyle = 'rgb(0,38,99)';
+      for (var i = 0; i < fly.from.length; i++) { var v = ease(cl((u - i * 0.025) / (1 - 0.25), 0, 1)), a = fly.from[i], b = fly.to[i]; var sz = lerp(a[2], b[2], v); fly.cx.fillRect(lerp(a[0], b[0], v), lerp(a[1], b[1], v) - Math.sin(v * Math.PI) * 30, sz, sz); }
+      if (u >= 1) { logoImg.style.transition = 'opacity .12s'; logoImg.style.opacity = 1; setTimeout(function () { if (fly && fly.c.parentNode) fly.c.parentNode.removeChild(fly.c); }, 140); }
+    }
+  }
+  var raf = 0, onscreen = true;
+  function tick(now) { raf = 0; if (!t0) t0 = now; draw((now - t0) / 1000); schedule(); }
+  function schedule() { if (reduce || raf || !onscreen || document.hidden) return; raf = requestAnimationFrame(tick); }
+  function refresh() { if (layout()) draw(reduce ? 0 : (t0 ? (performance.now() - t0) / 1000 : 0)); }
+  refresh(); schedule();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { onscreen = en[0].isIntersecting; if (onscreen) schedule(); }, { rootMargin: '80px' }).observe(stage);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) schedule(); });
+  window.addEventListener('resize', refresh);
+  if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(stage);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh, function () {});
+})();
+</script>
+
+<script>
+/* logo intro: animate the actual embedded SVG tiles, bottom row first */
+(function(){
+  var img=document.querySelector('.site-head .brand img[data-brand-logo]');
+  if(!img || !Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var doc=new DOMParser().parseFromString(atob(img.src.split(',')[1]),'image/svg+xml');
+  var svg=document.importNode(doc.documentElement,true);
+  if(svg.localName!=='svg' || !svg.querySelector('rect')) return;
+  var box=svg.viewBox.baseVal, parent=img.parentElement;
+  svg.setAttribute('aria-hidden','true');
+  svg.style.cssText='position:fixed;pointer-events:none;overflow:visible;z-index:80;display:block';
+  function position(){
+    var r=img.getBoundingClientRect();
+    svg.style.left=r.left+'px';svg.style.top=r.top+'px';
+    svg.style.width=r.width+'px';svg.style.height=r.height+'px';
+  }
+  position();document.body.appendChild(svg);
+  var jobs=Array.from(svg.querySelectorAll('rect')).map(function(tile){
+    var y=+tile.getAttribute('y'),col=Math.round(+tile.getAttribute('x')/1.15);
+    var row=Math.round((box.height-1-y)/1.15);
+    var delay=30+row*105+((col*37)%89);
+    return tile.animate([
+      {transform:'translateY('+(-y-4)+'px)',opacity:0},
+      {opacity:1,offset:.24},
+      {transform:'translateY(0px)',opacity:1}
+    ],{duration:285,delay:delay,easing:'cubic-bezier(.36,0,.82,.62)',fill:'both'}).finished;
+  });
+  img.style.opacity='0';
+  window.addEventListener('resize',position);window.addEventListener('scroll',position);
+  function finish(){
+    img.style.removeProperty('opacity');svg.remove();
+    window.removeEventListener('resize',position);window.removeEventListener('scroll',position);
+  }
+  Promise.all(jobs).then(finish,finish);
 })();
 </script>
 </body>
