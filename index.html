@@ -621,6 +621,9 @@ html,body{background:var(--page)}
 .replay-motion:not([hidden]){display:inline-flex;align-items:center;gap:8px;position:absolute;z-index:5;right:22px;top:22px;background:white;border:1px solid var(--line2);border-radius:var(--r);padding:11px 15px;cursor:pointer;font:500 12px var(--mono);color:#002663}
 .replay-motion:hover,.replay-motion:focus-visible{background:#002663;color:white}
 @media(max-width:900px){.replay-motion:not([hidden]){top:auto;bottom:calc(clamp(340px,94vw,560px) - 42px);right:13px;padding:8px 11px}}
+.email-reveal{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.28);color:#fff;cursor:pointer;padding:0 0 4px;font-family:var(--mono);font-size:15px;font-weight:500}
+.email-reveal:hover,.email-reveal:focus-visible{border-bottom-color:#fff}
+a.email{text-decoration:none}
 </style></head>
 <body>
 
@@ -738,7 +741,7 @@ html,body{background:var(--page)}
     <h2>Put a robot on your line.</h2>
     <div class="contact-row">
       <button class="btn btn-primary" type="button" id="visit">Start a pilot</button>
-      <span class="email" id="email" data-brand-email>hello@sapiensrobotics.ai</span>
+      <button class="email email-reveal" type="button" id="email" data-brand-email aria-label="Show email address">Show email</button>
       <span class="copied" id="copied" aria-live="polite"></span>
     </div>
   </div>
@@ -772,8 +775,19 @@ html,body{background:var(--page)}
       var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
     } catch (e) {}
   }
+  // the address is assembled only on click, so it is not in the page source for scrapers
+  function address() { return ['esterli', 'wharton.upenn.edu'].join('@'); }
+  function reveal() {
+    if (emailEl.tagName !== 'A') {
+      var a = document.createElement('a');
+      a.className = 'email'; a.id = 'email'; a.href = 'mailto:' + address(); a.textContent = address();
+      emailEl.replaceWith(a); emailEl = a;
+    }
+    return emailEl.textContent;
+  }
+  emailEl.addEventListener('click', function () { reveal(); selectEmail(); flash('Write to us to start a pilot.'); });
   visit.addEventListener('click', function () {
-    var text = emailEl.textContent;
+    var text = reveal();
     selectEmail();
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -800,7 +814,7 @@ html,body{background:var(--page)}
       '    011011110',
       '   01101101101'
     ].join('\n');
-    console.log('%c' + art + '\n\n%cYou read source code. We should talk. We\'re %chiring%c a founding robotics engineer → hello@sapiensrobotics.ai',
+    console.log('%c' + art + '\n\n%cYou read source code. We should talk. We\'re %chiring%c a founding robotics engineer → ' + ['esterli', 'wharton.upenn.edu'].join('@'),
       'color:#002663;font:12px/1.2 "IBM Plex Mono",ui-monospace,Menlo,monospace',
       'color:#002663;font:500 13px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace',
       'color:#FF6A13;font:600 13px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace',
@@ -1711,7 +1725,7 @@ window.addEventListener("scroll",function(){if(window.scrollY<120)set(null);},{p
     });
     [].forEach.call(document.querySelectorAll('[data-brand-name]'),function(e){e.textContent=name;});
     [].forEach.call(document.querySelectorAll('[data-brand-only]'),function(e){e.hidden=!isS;});
-    var em=document.querySelector('[data-brand-email]'); if(em) em.textContent=isS?'hello@sapiensrobotics.ai':'hello@'+name.toLowerCase().replace(/[^a-z0-9]/g,'')+'.[domain]';
+    var em=document.querySelector('[data-brand-email]'); if(em&&!isS) em.textContent='hello@'+name.toLowerCase().replace(/[^a-z0-9]/g,'')+'.[domain]';
     var h=document.querySelector('[data-brand-home]'); if(h) h.setAttribute('aria-label',name+' home');
     document.title=name+' | Robotics as a Service';
   }
