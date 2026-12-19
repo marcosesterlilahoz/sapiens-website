@@ -614,6 +614,7 @@ html,body{background:var(--page)}
 @media(max-width:600px){.aud-head .data-icon{width:42px;height:42px}.aud-head .data-glyph{width:32px;height:32px}.aud-head h3{font-size:clamp(17px,5vw,21px)}}
 .robots-sec{padding-top:clamp(24px,2.6vw,40px)!important}
 @media (min-width:900px){.robots-sec .sec-head{justify-content:flex-start;align-items:center;gap:56px}.robots-sec .sec-head h2{white-space:nowrap}.robots-sec .sec-sub{max-width:480px;padding-left:28px;border-left:1px solid var(--line)}}
+@media (max-width:900px){.hero-in{padding-bottom:clamp(340px,94vw,560px)}}
 </style>
 </head>
 <body>
@@ -1932,7 +1933,7 @@ window.addEventListener("scroll",function(){if(window.scrollY<120)set(null);},{p
     textX = textRight();
     var x0, y0, bw, bh;
     if (window.innerWidth > 900) { x0 = Math.max(textX + 40, w * 0.44); bw = w - x0 - 40; y0 = h * 0.12; bh = h * 0.68; }
-    else { var pb = parseFloat(getComputedStyle(heroIn).paddingBottom) || 320; x0 = w * 0.1; bw = w * 0.8; y0 = h - pb + 8; bh = pb - 124; }
+    else { var pb = parseFloat(getComputedStyle(heroIn).paddingBottom) || 320; x0 = w * 0.1; bw = w * 0.8; y0 = h - pb + 46; bh = pb - 112; }
     P = Math.min(bw / RW, bh / RH); S = P / 1.15;
     var ox = x0 + (bw - RW * P) / 2, oy = y0 + (bh - RH * P) / 2;
     gx0 = ox - Math.ceil(ox / P) * P; gy0 = oy - Math.ceil(oy / P) * P;
@@ -1991,7 +1992,7 @@ window.addEventListener("scroll",function(){if(window.scrollY<120)set(null);},{p
     if (!reduce && mouse.x >= 0 && mouse.x < w && mouse.y >= 0 && mouse.y < h)
       trail.push({x:mouse.x, y:mouse.y, t:t, still:true});
     if (trail.length) {
-      var hot = {}, CORE = 3.2, HALO = 5.6;
+      var hot = {}, CORE = 1.7, HALO = 3.1;
       for (var q2 = 0; q2 < trail.length; q2++) { var o2 = trail[q2], age = (t - o2.t) / TRAIL_T, ci = Math.round((o2.x - gx0) / P), cj = Math.round((o2.y - gy0) / P), Rh = Math.ceil(HALO);
         for (var dj = -Rh; dj <= Rh; dj++) for (var di = -Rh; di <= Rh; di++) { var dd = Math.sqrt(di * di + dj * dj); if (dd > HALO) continue; var v = (dd <= CORE ? 1 : 1 - (dd - CORE) / (HALO - CORE)) * (1 - age), kk = (ci + di) + ',' + (cj + dj); if (!(hot[kk] >= v)) hot[kk] = v; } }
       tx.textAlign = 'center'; tx.textBaseline = 'middle'; tx.font = '500 ' + (P * 1.05).toFixed(1) + 'px "Geist Mono", "IBM Plex Mono", ui-monospace, monospace';
@@ -2022,7 +2023,7 @@ window.addEventListener("scroll",function(){if(window.scrollY<120)set(null);},{p
   }
   function rcell(i, j, rgb, a, scale) { // a robot square; near the cursor it is pushed away and flickers
     var px = gx0 + i * P, py = gy0 + j * P;
-    if (!reduce && mouse.x > -1e3) { var dx = px + S / 2 - mouse.x, dy = py + S / 2 - mouse.y, d = Math.sqrt(dx * dx + dy * dy), Rp = P * 6.5;
+    if (!reduce && mouse.x > -1e3) { var dx = px + S / 2 - mouse.x, dy = py + S / 2 - mouse.y, d = Math.sqrt(dx * dx + dy * dy), Rp = P * 3.8;
       if (d < Rp && d > 0.01) { var f = 1 - d / Rp; f = f * f; var j2 = hash(i + Math.floor(lastT * 14), j); px += dx / d * f * P * 2.6 + (j2 - 0.5) * f * P; py += dy / d * f * P * 2.6 + (hash(j, i + Math.floor(lastT * 14)) - 0.5) * f * P; if (f > 0.45 && j2 > 0.6) rgb = FLASH; } }
     var size = S * (scale == null ? 1 : scale), pad = (S - size) / 2;
     tx.globalAlpha = a;
