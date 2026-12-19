@@ -2303,7 +2303,7 @@ let actor=-1;
 function build(start,fn){
 actor++;
 if(solo!==-1 && actor!==solo)return;
-let done=[2.43,5.4,7.36,9.65,90][actor],fade=step(t,done,done+.58);
+let done=[2.43,5.4,7.36,9.65,90][actor],touch=[-9,2.4,5.36,7.3,9.0][actor],fade=Math.max(1-step(t,touch-.12,touch+.3),step(t,done,done+.58)); // grey until the robot touches the box, colour while it works, grey again after
 let saved=[N,M,L,O];
 function grey(a,b){return '#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),fade)).toString(16).padStart(2,'0')).join('')}
 function draw(){if(fade)[N,M,L,O]=saved.map((v,i)=>grey(v,['#bbc2cc','#ced3da','#e1e4e9','#bfc6ce'][i]));fn();[N,M,L,O]=saved}
