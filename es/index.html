@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sapiens · Qué estamos construyendo</title>
+<link rel="icon" type="image/png" href="../favicon.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#002663;--orange:#FF6A13;--page:#F2F4F8;--ink:#0b1b3a;--soft:#5a6478;--line:#dfe3ea}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;padding:12px 0;background:rgba(242,244,248,.9);backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between}
+header img{height:22px;display:block}
+header a.btn{font:500 13px Geist Mono,monospace;letter-spacing:.04em;text-decoration:none;background:var(--orange);color:#fff;padding:9px 14px;border-radius:4px}
+.box{background:#fff;border:1px solid var(--line);border-radius:6px;padding:40px 36px;margin:16px 0;position:relative}
+.kick{font:500 12px Geist Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;gap:8px;margin:0 0 14px}
+.kick:before{content:"";width:8px;height:8px;background:var(--orange);display:inline-block}
+h1{font-size:clamp(38px,6.4vw,66px);line-height:1.02;letter-spacing:-.035em;color:var(--navy);margin:0 0 18px;font-weight:600}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;letter-spacing:-.025em;color:var(--navy);margin:0 0 14px;font-weight:600}
+h2 em{font-style:normal;color:var(--orange)}
+p{margin:0 0 12px;max-width:720px}.lead{font-size:19px;color:#2b3955}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:6px;padding:18px;background:#fbfcfe}
+.card b{display:block;color:var(--navy);font-size:17px;margin-bottom:4px}
+.card span{color:var(--soft);font-size:15px;line-height:1.5}
+.num{font:600 34px Geist,sans-serif;color:var(--navy);letter-spacing:-.03em;display:block}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;border-top:1px solid var(--line);padding-top:12px}
+.steps li:before{content:counter(s,decimal-leading-zero);font:500 13px Geist Mono,monospace;color:var(--orange);padding-top:4px}
+.time{display:grid;gap:0;margin-top:18px}
+.time div{display:grid;grid-template-columns:170px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.time b{font:500 13px Geist Mono,monospace;letter-spacing:.06em;color:var(--navy);text-transform:uppercase;padding-top:3px}
+.sq{position:absolute;top:22px;right:22px;display:grid;grid-template-columns:repeat(3,9px);gap:3px}
+.sq i{width:9px;height:9px;background:var(--navy);opacity:.12}.sq i.o{background:var(--orange);opacity:1}
+.deck{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.deck a{font:500 13px Geist Mono,monospace;letter-spacing:.04em;text-decoration:none;padding:11px 16px;border-radius:4px;border:1px solid var(--navy);color:var(--navy)}
+.deck a.main{background:var(--navy);color:#fff}
+footer{padding:28px 0 48px;color:var(--soft);font:13px Geist Mono,monospace}
+@media (max-width:720px){.sq{display:none}.box{padding:28px 20px}.grid{grid-template-columns:1fr}.time div{grid-template-columns:1fr;gap:2px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="../"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMC45IDUuNiIgd2lkdGg9IjEyMzYiIGhlaWdodD0iMjI0IiBmaWxsPSIjMDAyNjYzIj48cmVjdCB4PSIwLjAiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEuMTUiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIuMyIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMC4wIiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMC4wIiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxLjE1IiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyLjMiIHk9IjIuMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIuMyIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjAuMCIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMS4xNSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMi4zIiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0LjYiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjUuNzUiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYuOSIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNC42IiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNi45IiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNC42IiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI1Ljc1IiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI2LjkiIHk9IjIuMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQuNiIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjYuOSIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjQuNiIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNi45IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5LjIiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEwLjM1IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMS41IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI5LjIiIHk9IjEuMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMS41IiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOS4yIiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMC4zNSIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTEuNSIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOS4yIiB5PSIzLjQ1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iOS4yIiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMy44IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNC45NSIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTYuMSIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTQuOTUiIHk9IjEuMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNC45NSIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTQuOTUiIHk9IjMuNDUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMy44IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNC45NSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTYuMSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTguNCIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTkuNTUiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIwLjciIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE4LjQiIHk9IjEuMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxOC40IiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxOS41NSIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjAuNyIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTguNCIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE4LjQiIHk9IjQuNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjE5LjU1IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMC43IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMy4wIiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyNC4xNSIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjUuMyIgeT0iMC4wIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjMuMCIgeT0iMS4xNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI1LjMiIHk9IjEuMTUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMy4wIiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyNS4zIiB5PSIyLjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyMy4wIiB5PSIzLjQ1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjUuMyIgeT0iMy40NSIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjIzLjAiIHk9IjQuNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI1LjMiIHk9IjQuNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI3LjYiIHk9IjAuMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI4Ljc1IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyOS45IiB5PSIwLjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyNy42IiB5PSIxLjE1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjcuNiIgeT0iMi4zIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjguNzUiIHk9IjIuMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI5LjkiIHk9IjIuMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjI5LjkiIHk9IjMuNDUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyNy42IiB5PSI0LjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIyOC43NSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMjkuOSIgeT0iNC42IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PC9zdmc+" alt="Sapiens"></a><a class="btn" href="#presentacion">Ver presentación</a></div></header>
+<main class="wrap">
+
+<section class="box">
+<div class="sq"><i></i><i></i><i class="o"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="kick">Para la familia · Diciembre 2026</p>
+<h1>Ponemos robots a trabajar.</h1>
+<p class="lead">Sapiens es la empresa que estoy montando con Carlos Prado. Compramos robots a los mejores fabricantes, los instalamos en fábricas de Estados Unidos, nos encargamos de que funcionen y los vamos mejorando. La fábrica no compra el robot: nos paga por las horas que trabaja.</p>
+</section>
+
+<section class="box">
+<p class="kick">El problema</p>
+<h2>Las fábricas no encuentran gente.<br><em>Y los robots no se instalan solos.</em></h2>
+<p>En Estados Unidos hay cientos de miles de puestos de fábrica sin cubrir, sobre todo en trabajos repetitivos que nadie quiere hacer. Los robots ya son capaces de hacer muchos de esos trabajos, pero casi todas las fábricas son pequeñas o medianas y no tienen ingenieros para elegir un robot, instalarlo, programarlo y mantenerlo.</p>
+<div class="grid">
+<div class="card"><span class="num">543.000</span><span>puestos de fábrica vacantes en EE. UU. (oficina de estadísticas laborales, octubre 2026)</span></div>
+<div class="card"><span class="num">285.500</span><span>fábricas en EE. UU., casi todas pequeñas o medianas</span></div>
+<div class="card"><span class="num">+31 %</span><span>ha subido el coste de una hora de trabajo en fábrica desde 2015</span></div>
+</div>
+</section>
+
+<section class="box">
+<p class="kick">Qué hacemos</p>
+<h2>Somos el equipo de robótica <em>que la fábrica no tiene.</em></h2>
+<ol class="steps">
+<li><div><b>Elegimos el robot adecuado</b> para cada trabajo, de cualquier marca, sin casarnos con ningún fabricante.</div></li>
+<li><div><b>Lo instalamos y lo ponemos a trabajar</b> en la línea de la fábrica.</div></li>
+<li><div><b>Lo vigilamos y operamos a distancia.</b> Una persona nuestra supervisa varios robots a la vez y los ayuda cuando se atascan.</div></li>
+<li><div><b>Lo vamos mejorando.</b> Cada hora de trabajo nos enseña algo y los robots hacen mejor su tarea cada mes.</div></li>
+<li><div><b>La fábrica paga por hora trabajada</b>, como si contratara a una persona, sin tener que comprar ni entender el robot.</div></li>
+</ol>
+</section>
+
+<section class="box">
+<p class="kick">Por qué ahora</p>
+<h2>Los robots están aprendiendo <em>como aprendió ChatGPT.</em></h2>
+<p>Hasta hace poco, cada robot había que programarlo a mano, paso a paso. Ahora los robots tienen "cerebros" de inteligencia artificial que aprenden viendo ejemplos, y mejoran muy rápido cada año. Lo que falta es ponerlos a trabajar en el mundo real.</p>
+<div class="grid">
+<div class="card"><b>Cerebros mejores cada año</b><span>Varias empresas compiten por hacer el mejor cerebro de robot, y algunos son abiertos.</span></div>
+<div class="card"><b>Robots más baratos</b><span>Los fabricantes, muchos en Asia, venden robots cada vez más capaces y más baratos.</span></div>
+<div class="card"><b>El cuello de botella es instalarlos</b><span>Ahí es donde entramos nosotros.</span></div>
+</div>
+</section>
+
+<section class="box">
+<p class="kick">Nuestra ventaja</p>
+<h2>Los datos del trabajo real <em>valen oro.</em></h2>
+<p>Para que un robot sea fiable necesita practicar en situaciones reales: piezas distintas, errores, imprevistos. Cada hora que nuestros robots trabajan, y cada vez que una persona les echa una mano, genera datos que casi nadie más tiene. Con ellos mejoramos nuestros robots, y también interesan a las empresas que fabrican los cerebros de los robots.</p>
+</section>
+
+<section class="box">
+<p class="kick">A dónde vamos</p>
+<h2>Decenas de miles de robots <em>trabajando en fábricas.</em></h2>
+<p>En diez años queremos ser algo así como el "departamento de personal" de los robots: decidir qué robot hace cada trabajo, ponerlo a trabajar y ocuparnos de él. Empezamos con un tipo de tarea concreta que ya funciona bien (por ejemplo, revisar que las piezas no tengan defectos) y la repetimos en muchas fábricas parecidas, para que cada instalación sea más rápida que la anterior.</p>
+</section>
+
+<section class="box">
+<p class="kick">El plan</p>
+<h2>Los próximos meses</h2>
+<div class="time">
+<div><b>Otoño 2026</b><span>Conferencia de robótica CoRL en Austin, visitas a fábricas y viaje a San Francisco para conocer a los fabricantes de robots.</span></div>
+<div><b>Enero 2027</b><span>Cerramos la idea y la primera tarea.</span></div>
+<div><b>Mayo 2027</b><span>Terminamos el MBA en Wharton y empezamos a tiempo completo.</span></div>
+<div><b>2027</b><span>Primeros robots trabajando en una fábrica de la zona de San Francisco.</span></div>
+<div><b>Después</b><span>Más tareas y más fábricas por todo Estados Unidos.</span></div>
+</div>
+</section>
+
+<section class="box">
+<p class="kick">Quiénes somos</p>
+<h2>Un equipo pequeño <em>con ganas de hacerlo grande.</em></h2>
+<p><b>Marcos Esterli</b> (CEO): físico, fundador de Pandas (que creció hasta 150 personas) y MBA en Wharton. Lleva producto, tecnología, inversores y marca.</p>
+<p><b>Carlos Prado</b>: matemático por Oxford, con una carrera en finanzas, y MBA en Wharton. Lleva clientes y fábricas, temas legales, finanzas y proveedores de robots.</p>
+<p>El tercer cofundador, experto en robótica e inteligencia artificial, lo estamos eligiendo ahora.</p>
+</section>
+
+<section class="box" id="presentacion">
+<p class="kick">La presentación</p>
+<h2>La versión corta, en diapositivas.</h2>
+<p>Diez diapositivas con la historia completa. En el móvil se pasan deslizando con el dedo; mejor con el móvil en horizontal.</p>
+<div class="deck"><a class="main" href="presentacion/">Abrir la presentación</a><a href="https://sapiensrobotics.ai/">Ver la web en inglés</a></div>
+</section>
+
+</main>
+<footer><div class="wrap">© 2026 Sapiens · Página solo para la familia</div></footer>
+</body>
+</html>
