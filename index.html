@@ -2273,6 +2273,7 @@ g.beginPath();g.moveTo(-18,-13);g.quadraticCurveTo(-14,-27,11,-23);g.quadraticCu
 g.beginPath();g.moveTo(-14,-11);g.quadraticCurveTo(-7,-23,10,-19);g.lineTo(15,-14);g.quadraticCurveTo(2+7*look,-18,-11+6*look,-4);g.fillStyle=M;g.fill();
 rect(-6+9*look,0,12,4,O,2);g.restore()});
 hand(-1,left);hand(1,right)}
+const SHOW=[.55,2.3,4.35,6.45],REVEAL=1.65; // robots rise from the floor earlier and more slowly
 function scene(t,solo=-1){
 clear();
 let z=(t-2.4)/pace;let u=step(t,2.76,4.07)-step(t,5.86,7.98),dx=295+59*u,dy=-3*sin(u*4*PI)**2+compress(z);
@@ -2293,16 +2294,16 @@ let saved=[N,M,L,O];
 function grey(a,b){return '#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),fade)).toString(16).padStart(2,'0')).join('')}
 function draw(){if(fade)[N,M,L,O]=saved.map((v,i)=>grey(v,['#bbc2cc','#ced3da','#e1e4e9','#bfc6ce'][i]));fn();[N,M,L,O]=saved}
 
-if(t<start)return;let v=step(t,start,start+.93);
+if(t<start)return;let v=ease(clamp((t-start)/REVEAL));
 if(v===1){draw();return}
 g.save();let y=F-510*v;g.beginPath();g.rect(0,y,W,520);g.clip();draw();g.restore()}
 build(-1,()=>drawArm(...a,t));
-build(1.07,()=>rover(dx,u,dy,t));build(2.85,()=>wheeler(t,p));build(4.93,()=>helper(t,p));build(7.05,()=>pro(t,p));
+build(SHOW[0],()=>rover(dx,u,dy,t));build(SHOW[1],()=>wheeler(t,p));build(SHOW[2],()=>helper(t,p));build(SHOW[3],()=>pro(t,p));
 if(solo===-1)at(...p,1,()=>{g.rotate(spin(t));box(0,0,28);rect(-10,6,9,4,WHITE)});
 let pts=sample(4); if(solo!==-1)return {pts,p,dx};
 for(let pt of pts){let x=pt[0],y=pt[1];if(pt[2]===O)continue;
-let start=x<191?-1:x<401?1.07:x<660?2.85:x<856?4.93:7.05;
-let d=y-(F-510*step(t,start,start+.93));if(d>=0&&d<93&&t<start+.93){let r=(1-d/93)**2;pt[0]+=r*48*sin(y*76+x*5);pt[1]-=r*58*(1+sin(y+x*3));pt[3]*=1-.65*r}}
+let start=x<191?-1:x<401?SHOW[0]:x<660?SHOW[1]:x<856?SHOW[2]:SHOW[3];
+let d=y-(F-510*ease(clamp((t-start)/REVEAL)));if(d>=0&&d<93&&t<start+REVEAL){let r=(1-d/93)**2;pt[0]+=r*48*sin(y*76+x*5);pt[1]-=r*58*(1+sin(y+x*3));pt[3]*=1-.65*r}}
 return pts}
 function mark(){clear();for(let [x,y] of tiles)rect(467+x*80,56+y*80,80,80);return sample(4)}
 const end=scene(16.55),first=scene(0),logo=mark(),duration=15.0;
@@ -2395,7 +2396,7 @@ tx.restore();
   function showFrame(){draw(seconds);again.hidden=seconds<15.0}
   function tick(now){
     raf=0;if(!t0)t0=now;
-    if(lastFrame)seconds=Math.min(15.0,seconds+Math.min(.08,(now-lastFrame)/1000));
+    if(lastFrame)seconds=Math.min(15.0,seconds+0.85*Math.min(.08,(now-lastFrame)/1000)); // 0.85x: the whole relay plays a bit slower
     lastFrame=now;showFrame();schedule()
   }
   function schedule(){if(!onscreen||document.hidden){lastFrame=0;return}if(!raf&&(seconds<15.0||performance.now()<until))raf=requestAnimationFrame(tick)}
