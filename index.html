@@ -636,7 +636,6 @@ html,body{background:var(--page)}
 <main>
   <section class="hero" id="top">
     <div class="stage" id="stage" aria-hidden="true"><canvas id="cloud"></canvas></div>
-    <div class="gizmo" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M16 26V8M16 26l14 5M16 26l-9 7"/><path class="tip" d="M13.5 11 16 7l2.5 4M27 28.5l4 2.7-4.6 1.3M9.4 30.2l-2.8 3.4 4.4-.4"/><text x="16" y="5" text-anchor="middle">Z</text><text x="35" y="34">Y</text><text x="2" y="38">X</text></svg></div>
     <a class="hero-tag" href="#contact">Careers · Hiring technical outliers<svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 1.5v9M2 6.5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="wrap hero-in">
       <div class="hero-copy">
@@ -1992,7 +1991,7 @@ window.addEventListener("scroll",function(){if(window.scrollY<120)set(null);},{p
     if (!reduce && mouse.x >= 0 && mouse.x < w && mouse.y >= 0 && mouse.y < h)
       trail.push({x:mouse.x, y:mouse.y, t:t, still:true});
     if (trail.length) {
-      var hot = {}, CORE = 1.7, HALO = 3.1;
+      var hot = {}, CORE = 1.0, HALO = 2.0;
       for (var q2 = 0; q2 < trail.length; q2++) { var o2 = trail[q2], age = (t - o2.t) / TRAIL_T, ci = Math.round((o2.x - gx0) / P), cj = Math.round((o2.y - gy0) / P), Rh = Math.ceil(HALO);
         for (var dj = -Rh; dj <= Rh; dj++) for (var di = -Rh; di <= Rh; di++) { var dd = Math.sqrt(di * di + dj * dj); if (dd > HALO) continue; var v = (dd <= CORE ? 1 : 1 - (dd - CORE) / (HALO - CORE)) * (1 - age), kk = (ci + di) + ',' + (cj + dj); if (!(hot[kk] >= v)) hot[kk] = v; } }
       tx.textAlign = 'center'; tx.textBaseline = 'middle'; tx.font = '500 ' + (P * 1.05).toFixed(1) + 'px "Geist Mono", "IBM Plex Mono", ui-monospace, monospace';
@@ -2023,7 +2022,7 @@ window.addEventListener("scroll",function(){if(window.scrollY<120)set(null);},{p
   }
   function rcell(i, j, rgb, a, scale) { // a robot square; near the cursor it is pushed away and flickers
     var px = gx0 + i * P, py = gy0 + j * P;
-    if (!reduce && mouse.x > -1e3) { var dx = px + S / 2 - mouse.x, dy = py + S / 2 - mouse.y, d = Math.sqrt(dx * dx + dy * dy), Rp = P * 3.8;
+    if (!reduce && mouse.x > -1e3) { var dx = px + S / 2 - mouse.x, dy = py + S / 2 - mouse.y, d = Math.sqrt(dx * dx + dy * dy), Rp = P * 2.4;
       if (d < Rp && d > 0.01) { var f = 1 - d / Rp; f = f * f; var j2 = hash(i + Math.floor(lastT * 14), j); px += dx / d * f * P * 2.6 + (j2 - 0.5) * f * P; py += dy / d * f * P * 2.6 + (hash(j, i + Math.floor(lastT * 14)) - 0.5) * f * P; if (f > 0.45 && j2 > 0.6) rgb = FLASH; } }
     var size = S * (scale == null ? 1 : scale), pad = (S - size) / 2;
     tx.globalAlpha = a;
