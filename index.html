@@ -2184,6 +2184,7 @@ if(lit){poly([[-w*.6,14],[w*.1,14],[v*.5,h-23],[-v*.48,h-18]],L);line([w*.6,23],
 g.restore()}
 // Scene time. The planted throw and catch finish before either sole leaves the floor.
 const popAt=10.46, palmAt=10.94, releaseAt=11.39, caughtAt=releaseAt+1.01, cushionedAt=12.66;
+const HITS=[[2.4,.14,.09],[5.38,.1,.06],[7.32,.08,.05],[9.0,.07,.04],[palmAt,.06,.04],[caughtAt,.1,.07],[15.28,.07,.05]];
 function toss(t){
  // Two free flights. Match the wrist velocity to the parcel on both sides of each contact.
  const u=clamp((t-releaseAt)/1.01),v0=(13-.5*gravity*flightB**2)/1.01,v1=(13+.5*gravity*flightB**2)/1.01;
@@ -2313,7 +2314,7 @@ if(v===1){draw();return}
 g.save();let y=F-510*v;g.beginPath();g.rect(0,y,W,520);g.clip();draw();g.restore()}
 build(-1,()=>drawArm(...a,t));
 build(SHOW[0],()=>rover(dx,u,dy,t));build(SHOW[1],()=>wheeler(t,p));build(SHOW[2],()=>helper(t,p));build(SHOW[3],()=>pro(t,p));
-if(solo===-1)at(...p,1,()=>{g.rotate(spin(t));box(0,0,28);rect(-10,6,9,4,WHITE)});
+if(solo===-1)at(...p,1,()=>{const k=contact(t);g.rotate(spin(t)+k.w);g.scale(1+k.s,1-k.s);box(0,0,28);rect(-10,6,9,4,WHITE)});
 let pts=sample(4); if(solo!==-1)return {pts,p,dx};
 for(let pt of pts){let x=pt[0],y=pt[1];if(pt[2]===O)continue;
 let start=x<191?-1:x<401?SHOW[0]:x<660?SHOW[1]:x<856?SHOW[2]:SHOW[3];
@@ -2333,11 +2334,11 @@ cv.width=(mobile?400:W)*1.5;cv.height=(mobile?560:H)*1.5;cv.classList.toggle('po
 switcher.textContent=mobile?'Desktop preview':'Mobile preview'}
 /*resize();switcher.onclick=()=>{mobile=!mobile;resize();paint()};narrow.onchange=()=>{mobile=narrow.matches;resize();paint()};
 */const seq=['Industrial arm','Quadruped','Mobile manipulator','Humanoid','Next generation'];
+const MS=[1.0,1.51,1.15,1.0,1.06]; // phone close-up scales: each robot a bit bigger than the one before
 function closeup(i,t){
 let {pts,p,dx}=scene(t,i);
-let center=[126,dx+9,491,755,995][i],s=[1.13,1.51,1.03,1.04,.81][i];
+let center=[126,dx+9,491,755,995][i],s=MS[i];
 let map=(x,y)=>[200+(x-center)*s,454+(y-490)*s];
-if(i===4)map=(x,y)=>[200+(x-center)*.80,454+(y-490)*.80];
 
 let pack=map(...p);
 if(i===0&&t>1.81)pack=map(162,334);
@@ -2360,17 +2361,17 @@ c.save();c.beginPath();c.rect(0,0,400,500);c.clip();morph(old.pts,next.pts,v);c.
 }else pixels(a.pts);
 if(t>=1.81&&t<=2.4){
  let u=(t-1.81)/.59;
- p=[mix(200+36*1.13,200-54*1.51,u),mix(454-156*1.13,454-155*1.51,u)-.5*gravity*flightA**2*u*(1-u)]
+ p=[mix(200+36*MS[0],200-54*MS[1],u),mix(454-156*MS[0],454-155*MS[1],u)-.5*gravity*flightA**2*u*(1-u)]
 }else if(t>1.715&&t<1.81)p=closeup(0,t).pack;
 
 if(t>=4.65&&t<=5.38){
  let v=(t-4.65)/.73;
  let start=dogPass(4.65);
- p=[mix(200+(start[0]-363)*1.51,200-53*1.03,v)+72*sin(PI*v),mix(454+(start[1]-490)*1.51,454-200*1.03,v)-180*v*(1-v)]
+ p=[mix(200+(start[0]-363)*MS[1],200-53*MS[2],v)+72*sin(PI*v),mix(454+(start[1]-490)*MS[1],454-200*MS[2],v)-180*v*(1-v)]
 }
-let unit=i===4?.8:i===0?1.13:i===1?1.51:i===2?1.03:1.04;
-if(k!==-1)unit=mix([1.13,1.51,1.03,1.04][k],[1.51,1.03,1.04,.8][k],step(t,cut[k]-.32,cut[k]+.32));
-c.save();c.translate(...p);c.scale(unit,unit);c.rotate(spin(t));c.fillStyle=O;c.fillRect(-14,-14,28,28);c.fillStyle='#ffb080';c.fillRect(-3,-14,6,8);c.fillStyle=WHITE;c.fillRect(-10,6,9,4);c.restore();
+let unit=MS[i];
+if(k!==-1)unit=mix(MS[k],MS[k+1],step(t,cut[k]-.32,cut[k]+.32));
+const kk=contact(t);c.save();c.translate(...p);c.scale(unit,unit);c.rotate(spin(t)+kk.w);c.scale(1+kk.s,1-kk.s);c.fillStyle=O;c.fillRect(-14,-14,28,28);c.fillStyle='#ffb080';c.fillRect(-3,-14,6,8);c.fillStyle=WHITE;c.fillRect(-10,6,9,4);c.restore();
 }
 function clockTime(t){
  // Integrate a smooth speed ramp. Both airborne throws keep constant playback speed.
@@ -2386,6 +2387,8 @@ function spin(t){
  if(z>=0&&z<land)return .16*sin(PI*z/land)**2;
  return .35*sin(PI*clamp((t-popAt)/.48))**2+Math.PI*4*clamp((t-releaseAt)/1.01)
 }
+// box contacts: a short damped wobble and a slight squash each time it lands in a hand, on the dog or on the shelf
+function contact(t){let w=0,s=0;for(const [h,a,q] of HITS){const d=t-h;if(d<0||d>.9)continue;const e=Math.exp(-7*d);w+=a*e*sin(23*d);s+=q*Math.exp(-13*d)*cos(29*d)}return {w,s}}
 function render(t){t=clockTime(t);if(mobile)portrait(t);else landscape(t)}
 
 let prevMode;
@@ -2405,12 +2408,12 @@ tx.restore();
 }
 })();
 
-  var raf=0,onscreen=true,seconds=reduce?15.0:0,lastFrame=0;
+  var raf=0,onscreen=true,seconds=reduce?15.0:(innerWidth<=900?-1.1:-.35),lastFrame=0; // short pause before the relay starts (longer on phones)
   var again=hero.querySelector('.replay-motion');
-  function showFrame(){draw(seconds);again.hidden=seconds<15.0}
+  function showFrame(){draw(Math.max(0,seconds));again.hidden=seconds<15.0}
   function tick(now){
     raf=0;if(!t0)t0=now;
-    if(lastFrame)seconds=Math.min(15.0,seconds+0.85*Math.min(.08,(now-lastFrame)/1000)); // 0.85x: the whole relay plays a bit slower
+    if(lastFrame)seconds=Math.min(15.0,seconds+(innerWidth<=900?.72:.85)*Math.min(.08,(now-lastFrame)/1000)); // slower on phones // 0.85x: the whole relay plays a bit slower
     lastFrame=now;showFrame();schedule()
   }
   function schedule(){if(!onscreen||document.hidden){lastFrame=0;return}if(!raf&&(seconds<15.0||performance.now()<until))raf=requestAnimationFrame(tick)}
