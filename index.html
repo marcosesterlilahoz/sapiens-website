@@ -2053,8 +2053,8 @@ window.addEventListener('scroll',interact,{passive:true});
   var relay=(function(){
 const tiles=[[0.0, 0.0], [1.15, 0.0], [2.3, 0.0], [0.0, 1.15], [0.0, 2.3], [1.15, 2.3], [2.3, 2.3], [2.3, 3.45], [0.0, 4.6], [1.15, 4.6], [2.3, 4.6]];let W=1200,H=560,N='#002663',M='#5277ac',L='#a3bddb',O='#ff6a13',WHITE='#fff',PI=Math.PI,{sin,cos,sqrt,atan2,hypot}=Math;
 const clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t)),mix=(a,b,t)=>a+(b-a)*t;
-const src=document.createElement('canvas'),g=src.getContext('2d',{willReadFrequently:true});src.width=W;src.height=H;
-const cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=W*1.5;cv.height=H*1.5;c.scale(1.5,1.5);
+const src=document.createElement('canvas'),g=src.getContext('2d',{willReadFrequently:true});const UP=60;src.width=W;src.height=H+UP;g.translate(0,UP); // UP: headroom for the high throws
+const cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=W*1.5;cv.height=(H+UP)*1.5;c.setTransform(1.5,0,0,1.5,0,UP*1.5);
 function rect(x,y,w,h,f=N,r=0){g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
 function oval(x,y,r,h,f=N,ang=0){g.fillStyle=f;g.beginPath();g.ellipse(x,y,r,h,ang,0,PI*2);g.fill()}
 function line(a,b,w,f=N){g.strokeStyle=f;g.lineCap='round';g.lineWidth=w;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
@@ -2068,19 +2068,19 @@ function face(x,y,s,side=false){
 at(x,y,s,()=>{rect(-16,-23,34,43,N,13);rect(-11,-18,23,10,M,5);if(side){rect(-21,-10,11,18,M,4);rect(6,-6,15,8,O)}else rect(-11,-6,23,7,O);rect(-9,12,20,10,N,3)})}
 function body(x,y,w=1){
 at(x,y,w,()=>{poly([[-36,0],[36,0],[28,59],[16,76],[-16,76],[-28,59]]);rect(-25,10,50,33,L,4);rect(-22,43,44,12,M);rect(-6,-19,12,20);face(0,-36,1)})}
-function clear(){g.clearRect(0,0,W,H)}
+function clear(){g.clearRect(0,-UP,W,H+UP)}
 const colors=new Map();
 function shade(d,i){let id=d[i]*65536+d[i+1]*256+d[i+2];if(!colors.has(id))colors.set(id,'#'+id.toString(16).padStart(6,'0'));return colors.get(id)}
 function sample(z=4){
-const d=g.getImageData(0,0,W,H).data,p=[];
-for(let y=2;y<H-2;y+=z)for(let x=2;x<W-2;x+=z){
+const d=g.getImageData(0,0,W,H+UP).data,p=[];
+for(let y=2;y<H+UP-2;y+=z)for(let x=2;x<W-2;x+=z){
 let i=(y*W+x)*4;if(!d[i+3]&&!d[i-4*W-1]&&!d[i+4*W+7])continue;
 let a=i-4*W-4,b=i-4*W+4,h=i+4*W-4,k=i+4*W+4;
 let coverage=(d[a+3]+d[b+3]+d[h+3]+d[k+3])/1020;if(coverage<.04)continue;
 let j=d[i+3]>95?i:d[a+3]>80?a:d[b+3]>80?b:d[h+3]>80?h:k;
 let ox=(d[b+3]+d[k+3]-d[a+3]-d[h+3])/510,oy=(d[h+3]+d[k+3]-d[a+3]-d[b+3])/510;
 let tilt=Math.abs(ox)>.24&&Math.abs(oy)>.24&&coverage<.86?[Math.sign(ox),Math.sign(oy)]:null;
-p.push([x+ox*.64,y+oy*.64,shade(d,j),z*.90*Math.sqrt(Math.min(1,coverage*(tilt?1.52:1))),tilt])}
+p.push([x+ox*.64,y-UP+oy*.64,shade(d,j),z*.90*Math.sqrt(Math.min(1,coverage*(tilt?1.52:1))),tilt])}
 return p}
 const field={x:0,y:0,r:0,hit:false};function pixels(p,alpha=1){field.hit=false;c.globalAlpha=alpha;for(let [x,y,f,w,h] of p){
  if(field.r&&Math.abs(x-field.x)<field.r*2.35&&Math.abs(y-field.y)<field.r*2.35){
@@ -2126,7 +2126,7 @@ function drift(z){
  let u=clamp((z-land)/run);return slip*land+slip*run*u*(1-u*.5)
 }
 function pickup(t){
- let pos=keys(t,[[0,42,386,0,0],[.45,38,436,0,0],[.62,38,436,0,0],[1.14,75,336,159,0],[1.55,126,378,87,0],[1.81,releaseX,334,vx/pace,vy/pace],[1.94,172,307,0,0],[2.65,132,372,0,0]]);
+ let pos=keys(t,[[0,42,386,0,0],[.45,38,436,0,0],[.62,38,436,0,0],[1.14,75,336,159,0],[1.55,126,378,87,0],[1.81,releaseX,334,100,-285],[1.94,172,307,0,0],[2.65,132,372,0,0]]);
  let z=(t-1.81)/pace;
  return {wrist:pos,pack:t<.62?[38,436]:t<1.81?pos:[releaseX+vx*z,334+vy*z+.5*gravity*z*z]}
 }
@@ -2143,7 +2143,7 @@ function drawArm(x,y,t){
  rect(-6,-35,12,16);rect(-r-3,-25,2*r+6,7,N,2);
  for(let f of [-1,1]){rect(f*r-3,-19,6,23,N,2);rect(f*r-2,-14,4,11,M)}})}
 function kick(t){
- return keys(t,[[4.01,0,0,0,0],[4.43,-.27,0,0,0],[4.65,.108,0,3.04,0],[4.76,.247,0,0,0],[5.01,-.047,0,0,0],[5.28,0,0,0,0]])[0]
+ return keys(t,[[4.01,0,0,0,0],[4.43,-.33,0,0,0],[4.65,.15,0,3.7,0],[4.77,.31,0,0,0],[5.02,-.06,0,0,0],[5.28,0,0,0,0]])[0]
 }
 function backPoint(x,dy,angle,px,py){
  let a=px-58,b=py-392;
@@ -2159,7 +2159,7 @@ function rover(x,u,dy,t){
  at(x+58,392+dy,1,()=>{g.rotate(pitch);g.translate(-58,-392);
  rect(-85,356,168,45,N,10);rect(-78,364,151,23,L,4);rect(77,362,26,26,N,5);rect(88,369,13,7,O);rect(-65,349,85,8);for(let i=-1;i<3;i++)rect(i*10,370,4,12);for(let i of [-68,-44,44,68])joint([i,392],11)})}
 function dogPass(t){
- let a=backPoint(354,0,.108,-23,335),u=clamp((t-4.65)/.73),end=[438,290],h=.5*gravity*(.73/pace)**2;
+ let a=backPoint(354,0,.15,-23,335),u=clamp((t-4.65)/.73),end=[438,290],h=.5*gravity*(.73/pace)**2;
  if(t<5.38)return reach(a,end,u,h/4);
  return keys(t,[[5.38,438,290,(438-a[0])/.73,(290-a[1]+h)/.73],[5.54,456,321,135,125],[5.89,drive(5.89),379,34,0]])
 }
@@ -2197,18 +2197,18 @@ if(lit){poly([[-w*.6,14],[w*.1,14],[v*.5,h-23],[-v*.48,h-18]],L);line([w*.6,23],
 g.restore()}
 // Scene time. The planted throw and catch finish before either sole leaves the floor.
 const popAt=10.46, palmAt=10.94, releaseAt=11.39, caughtAt=releaseAt+1.01, cushionedAt=12.66;
-const HITS=[[2.4,.14,.09],[5.38,.1,.06],[7.32,.08,.05],[9.0,.07,.04],[palmAt,.06,.04],[caughtAt,.1,.07],[15.28,.07,.05]];
+const HITS=[[7.32,.05,.03],[9.0,.05,.03],[15.28,.04,.03]]; // hand-to-hand contacts; the landings are simulated
 function toss(t){
  // Two free flights. Match the wrist velocity to the parcel on both sides of each contact.
  const u=clamp((t-releaseAt)/1.01),v0=(13-.5*gravity*flightB**2)/1.01,v1=(13+.5*gravity*flightB**2)/1.01;
  const z=clamp((t-popAt)/.48),h=.5*gravity*(.48/1.2)**2;
  const [x,y]=keys(t,[[10.16,943,237,164,0],[popAt,1007,207,100,(-5-h)/.48],
  [10.54,1015,202,105,0],[10.76,1037,217,96,-20],[10.87,1048,198,98,0],
- [palmAt,1055,202,100,(h-5)/.48],[11.09,1065,222,0,0],[releaseAt,1082,127,-42/1.01,v0],
+ [palmAt,1055,202,100,(h-5)/.48],[11.09,1065,234,0,0],[releaseAt,1082,127,-42/1.01,-440],
  [11.49,1079,112,-33,0],[11.84,1041,182,-64,10],[12.09,1028,155,30,-151],
  [12.26,1039,123,30,0],[caughtAt,1040,140,-42/1.01,v1],[cushionedAt,1034,198,0,0]]);
  const p=z>0&&z<1?[1007+48*z,207-5*z-h*z*(1-z)]:u>0&&u<1?[1082-42*u,127+13*u-.5*gravity*flightB**2*u*(1-u)]:[x,y];
- return {p,hand:[x,y+19],lift:sin(PI*u)**2,sink:5*(ramp(t,9.96,10.22)-ramp(t,10.22,10.59))+12*(ramp(t,10.8,11.1)-ramp(t,11.1,11.52))+13*(ramp(t,12.34,12.69)-ramp(t,12.69,13.16))};
+ return {p,hand:[x,y+19],lift:sin(PI*u)**2,sink:5*(ramp(t,9.96,10.22)-ramp(t,10.22,10.59))+21*(ramp(t,10.8,11.1)-ramp(t,11.1,11.45))+13*(ramp(t,12.34,12.69)-ramp(t,12.69,13.16))};
 }
 function walk(t){
  const front=ease((t-12.77)/.61),back=ease((t-13.31)/.62);
@@ -2302,16 +2302,11 @@ g.beginPath();g.moveTo(-14,-11);g.quadraticCurveTo(-7,-23,10,-19);g.lineTo(15,-1
 rect(-6+9*look,0,12,4,O,2);g.restore()});
 hand(-1,left);hand(1,right)}
 const SHOW=[.55,2.3,4.35,6.45],REVEAL=1.65; // robots rise from the floor earlier and more slowly
+let bare=false; // phones draw the box themselves, crisp, over the scene
 function scene(t,solo=-1){
 clear();
-let z=(t-2.4)/pace;let u=step(t,2.76,4.07)-step(t,5.86,7.98),dx=295+59*u,dy=-3*sin(u*4*PI)**2+compress(z);
-let startArm=pickup(t),p=t<2.4?startArm.pack:[dx-45+drift(z),335+(z<land?z*(gravity*z/2-rebound):dy)];
-if(t>=4.07)p=t<4.65?backPoint(dx,dy,kick(t),-23,335):dogPass(t);
-if(t>=5.89)p=[drive(t)+93*step(t,5.93,6.74),379-86*step(t,6.27,6.98)];
-if(t>=7.32)p=reach([639,293],[752,329],step(t,7.32,7.96),29);
-if(t>=8)p=reach([752,329],[875,258],step(t,8,9),28);
-if(t>=9.6)p=keys(t,[[9.6,875,258,0,0],[10.16,943,237,164,0]]);
-if(t>=10.16)p=t<cushionedAt?toss(t).p:place(t);
+const {u,dx,dy}=dogPose(t),startArm=pickup(t);
+const c=t<5.38?null:held(t),body=boxAt(t,startArm),p=body.p;
 let a=startArm.wrist;
 let actor=-1;
 function build(start,fn){
@@ -2326,8 +2321,9 @@ if(t<start)return;let v=ease(clamp((t-start)/REVEAL));
 if(v===1){draw();return}
 g.save();let y=F-510*v;g.beginPath();g.rect(0,y,W,520);g.clip();draw();g.restore()}
 build(-1,()=>drawArm(...a,t));
-build(SHOW[0],()=>rover(dx,u,dy,t));build(SHOW[1],()=>wheeler(t,p));build(SHOW[2],()=>helper(t,p));build(SHOW[3],()=>pro(t,p));
-if(solo===-1)at(...p,1,()=>{const k=contact(t);g.rotate(spin(t)+k.w);g.scale(1+k.s,1-k.s);box(0,0,28);rect(-10,6,9,4,WHITE)});
+build(SHOW[0],()=>rover(dx,u,dy,t));build(SHOW[1],()=>wheeler(t,c||p));build(SHOW[2],()=>helper(t,c||p));build(SHOW[3],()=>pro(t,c||p));
+scene.p=p;scene.a=body.a;
+if(solo===-1&&!bare)at(...p,1,()=>{const k=contact(t);g.rotate(body.a+k.w);g.scale(1+k.s,1-k.s);box(0,0,28);rect(-10,6,9,4,WHITE)});
 let pts=sample(4); if(solo!==-1)return {pts,p,dx};
 for(let pt of pts){let x=pt[0],y=pt[1];if(pt[2]===O)continue;
 let start=x<191?-1:x<401?SHOW[0]:x<660?SHOW[1]:x<856?SHOW[2]:SHOW[3];
@@ -2336,7 +2332,7 @@ return pts}
 function mark(){clear();for(let [x,y] of tiles)rect(467+x*80,56+y*80,80,80);return sample(4)}
 const end=scene(16.55),first=scene(0),logo=mark(),duration=15.0;
 function landscape(t){
-c.clearRect(0,0,W,H);
+c.clearRect(0,-UP,W,H+UP);
 c.globalAlpha=1-step(t,16.4,17.05)+step(t,18.3,18.8);
 c.globalAlpha=1;
 if(t<16.65)pixels(scene(t));else if(t<18.15)morph(end,logo,(t-16.65)/1.5);else if(t<19.65)pixels(logo);else morph(logo,first,t-19.65)}
@@ -2347,67 +2343,124 @@ cv.width=(mobile?400:W)*1.5;cv.height=(mobile?560:H)*1.5;cv.classList.toggle('po
 switcher.textContent=mobile?'Desktop preview':'Mobile preview'}
 /*resize();switcher.onclick=()=>{mobile=!mobile;resize();paint()};narrow.onchange=()=>{mobile=narrow.matches;resize();paint()};
 */const seq=['Industrial arm','Quadruped','Mobile manipulator','Humanoid','Next generation'];
-const MS=[1.0,1.51,1.15,1.0,1.06]; // phone close-up scales: each robot a bit bigger than the one before
-function closeup(i,t){
-let {pts,p,dx}=scene(t,i);
-let center=[126,dx+9,491,755,995][i],s=MS[i];
-let map=(x,y)=>[200+(x-center)*s,454+(y-490)*s];
-
-let pack=map(...p);
-if(i===0&&t>1.81)pack=map(162,334);
-if(i===1&&t<2.4)pack=map(250,335);
-
-return {pts:pts.map(([x,y,f,w,h])=>[...map(x,y),f,w*s,h]),pack}
-}
+// Phones: one continuous shot of the same relay. The camera follows the box, so giver and receiver share the frame at every handoff.
+// [scene time, centre x, zoom]
+const CAM=[[0,132,1.05],[.9,140,1.05],[1.75,203,1],[2.45,212,1],[3.35,318,1.16],[4.2,428,1],[5.45,440,1],[6.15,540,1.04],[7,652,.96],[7.65,668,.96],[9.0,850,.97],[10.2,948,.97],[11.2,966,.91],[11.7,972,.84],[12.2,976,.84],[13.2,992,.95],[14.6,1034,.97],[16.65,1034,.97]];
+function camera(t){
+const n=CAM.length;t=Math.max(0,Math.min(CAM[n-1][0],t));let k=0;while(k<n-2&&t>CAM[k+1][0])k++;
+const slope=(a,q)=>(CAM[a+1][q]-CAM[a][q])/(CAM[a+1][0]-CAM[a][0]);
+const tan=(a,q)=>{if(a===0||a===n-1)return 0;const l=slope(a-1,q),r=slope(a,q);return l*r<=0?0:2*l*r/(l+r)}; // monotone: never overshoots
+const h=CAM[k+1][0]-CAM[k][0],u=(t-CAM[k][0])/h,u2=u*u,u3=u2*u;
+return [1,2].map(q=>(2*u3-3*u2+1)*CAM[k][q]+(u3-2*u2+u)*h*tan(k,q)+(3*u2-2*u3)*CAM[k+1][q]+(u3-u2)*h*tan(k+1,q))}
+function shot(t){
+bare=true;const pts=scene(t);bare=false;
+const [cx,z]=camera(t),map=(x,y)=>[200+(x-cx)*z,454+(y-490)*z];
+return {pts:pts.map(([x,y,f,w,h])=>[...map(x,y),f,w*z,h]).filter(q=>q[0]>-8&&q[0]<408),pack:map(...scene.p),z}}
 let stamp=logo.map(([x,y,f,w])=>[200+(x-600)*.74,280+(y-280)*.74,f,w*.74]);
 function portrait(t){
-c.clearRect(0,0,400,560);
-let cut=[2.035,5.01,7.19,9.43,40],i=cut.findIndex(v=>t<v),j=cut.findIndex(v=>t<v+.32);
-let a=closeup(i,Math.min(t,16.65)),p=a.pack;
+c.clearRect(0,-UP,400,560+UP);
+const a=shot(Math.min(t,16.65)),p=a.pack;
 if(t>=16.65){
 let final=a.pts.slice();for(let x=-3;x<=3;x++)for(let y=-3;y<=3;y++)final.push([p[0]+x*4,p[1]+y*4,O,3.55]);
-if(t<18.15)morph(final,stamp,(t-16.65)/1.5);else if(t<19.65)pixels(stamp);else morph(stamp,closeup(0,0).pts,t-19.65);return}
-let k=cut.findIndex(x=>Math.abs(t-x)<.32);
-if(k!==-1){
-let v=(t-cut[k]+.32)/.64,old=closeup(k,Math.min(t,cut[k])),next=closeup(k+1,Math.max(t,cut[k]));
-c.save();c.beginPath();c.rect(0,0,400,500);c.clip();morph(old.pts,next.pts,v);c.restore();p=reach(old.pack,next.pack,ease(v),13)
-}else pixels(a.pts);
-if(t>=1.81&&t<=2.4){
- let u=(t-1.81)/.59;
- p=[mix(200+36*MS[0],200-54*MS[1],u),mix(454-156*MS[0],454-155*MS[1],u)-.5*gravity*flightA**2*u*(1-u)]
-}else if(t>1.715&&t<1.81)p=closeup(0,t).pack;
-
-if(t>=4.65&&t<=5.38){
- let v=(t-4.65)/.73;
- let start=dogPass(4.65);
- p=[mix(200+(start[0]-363)*MS[1],200-53*MS[2],v)+72*sin(PI*v),mix(454+(start[1]-490)*MS[1],454-200*MS[2],v)-180*v*(1-v)]
+if(t<18.15)morph(final,stamp,(t-16.65)/1.5);else pixels(stamp);return}
+pixels(a.pts);
+const kk=contact(t);c.save();c.globalAlpha=1;c.translate(...p);c.scale(a.z,a.z);c.rotate(scene.a+kk.w);c.scale(1+kk.s,1-kk.s);c.fillStyle=O;c.fillRect(-14,-14,28,28);c.fillStyle='#ffb080';c.fillRect(-3,-14,6,8);c.fillStyle=WHITE;c.fillRect(-10,6,9,4);c.restore();
+// robots enter and leave through soft edges
+c.save();c.globalAlpha=1;c.globalCompositeOperation='destination-out';
+for(const [x0,x1] of [[0,34],[400,366]]){const gr=c.createLinearGradient(x0,0,x1,0);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.fillRect(Math.min(x0,x1),-UP,34,560+UP)}
+c.restore();
 }
-let unit=MS[i];
-if(k!==-1)unit=mix(MS[k],MS[k+1],step(t,cut[k]-.32,cut[k]+.32));
-const kk=contact(t);c.save();c.translate(...p);c.scale(unit,unit);c.rotate(spin(t)+kk.w);c.scale(1+kk.s,1-kk.s);c.fillStyle=O;c.fillRect(-14,-14,28,28);c.fillStyle='#ffb080';c.fillRect(-3,-14,6,8);c.fillStyle=WHITE;c.fillRect(-10,6,9,4);c.restore();
+// Real gravity. The last humanoid is about 418 units tall; taken as 1.75 m, 9.81 m/s2 is 2343 units/s2.
+const SPEED={phone:.72,desktop:.85}; // playback multipliers, the same as in tick()
+const EARTH=9.81*418/1.75;
+// [scene time, scene seconds per real second]; 0 is the calm base pace. Quick wind-ups, then the box hangs as long as its height really takes.
+const BEATS=[[1.3,0],[1.68,1.9],[1.84,1.5],[2.1,1.1],[2.4,1.3],[2.6,1.4],[3,0],[4.1,0],[4.45,1.9],[4.66,1.6],[4.9,1],[5.15,1],[5.38,1.35],[5.6,1.5],[6,0],
+ [10.1,0],[10.44,1.8],[10.94,1.8],[11.1,1.5],[11.3,1.9],[11.42,1.7],[11.65,1.4],[12.1,1.35],[12.4,1.6],[12.66,1.5],[13.1,0]];
+function makeClock(speed){
+ const end=18.23,n=4558,d=end/n;
+ const rate=(t,k)=>{
+  const base=k*(1.05+.2*smooth((t-.55)/1.2)-.05*smooth((t-9.2)/1.2)),m=BEATS.length;
+  if(t<=BEATS[0][0]||t>=BEATS[m-1][0])return base;
+  let i=0;while(t>BEATS[i+1][0])i++;const v=q=>q?q/speed:base;
+  return mix(v(BEATS[i][1]),v(BEATS[i+1][1]),smooth((t-BEATS[i][0])/(BEATS[i+1][0]-BEATS[i][0])))};
+ const total=k=>{let s=0;for(let i=0;i<n;i++)s+=d/rate((i+.5)*d,k);return s};
+ let a=.5,b=1.5;for(let i=0;i<26;i++){const m=(a+b)/2;if(total(m)>15)a=m;else b=m} // the whole relay still lasts the same
+ const at=[0];for(let i=0;i<n;i++)at.push(at[i]+d/rate((i+.5)*d,b));
+ const clock=time=>{if(time<=0)return 0;if(time>=at[n])return end;let lo=0,hi=n;while(hi-lo>1){const m=(lo+hi)>>1;if(at[m]>time)hi=m;else lo=m}return d*(lo+(time-at[lo])/(at[hi]-at[lo]))};
+ clock.inverse=t=>{const f=Math.max(0,Math.min(n-1e-6,t/d)),i=Math.floor(f);return at[i]+(f-i)*(at[i+1]-at[i])};
+ return clock
 }
-function clockTime(t){
- // Integrate a smooth speed ramp. Both airborne throws keep constant playback speed.
- const q=clamp((t-.52)/1.04),acc=t<1.56?1.04*(q**3-.5*q**4):t-1.04;
- const r=clamp((t-8.2)/1.2),blend=t<=9.4?1.2*(r**3-.5*r**4):t-8.8;
- return Math.min(18.23,1.05*t+(pace-1.05)*acc-.05*blend)
-}
-function spin(t){
- if(t>=1.81&&t<2.4)return PI*2*(t-1.81)/.59;
- if(t>=4.07&&t<4.65)return kick(t);
- if(t>=4.65&&t<5.38)return mix(.108,2*PI,(t-4.65)/.73);
- let z=(t-2.4)/pace;
- if(z>=0&&z<land)return .16*sin(PI*z/land)**2;
- return .35*sin(PI*clamp((t-popAt)/.48))**2+Math.PI*4*clamp((t-releaseAt)/1.01)
-}
+const clocks={};
+function clockTime(t){const m=mobile?'phone':'desktop';return (clocks[m]=clocks[m]||makeClock(SPEED[m]))(t)}
+// The box as a rigid body: a uniform 28 x 28 square. In the air only gravity acts, so it turns at the constant rate it left with.
+// On landing each corner meets a moving surface (dog back or palm) with bounce and friction, and gravity tips it flat.
+function dogPose(t){const u=step(t,2.76,4.07)-step(t,5.86,7.98);return {u,dx:295+59*u,dy:-3*sin(u*4*PI)**2+compress((t-2.4)/pace)}}
+function palmRise(t){return keys(t,[[4.51,drive(t)-59,410,0,0],[5.18,420,297,40,0],[5.38,438,309,138,197]])}
+function held(t){ // where the carrying hand wants the centre of the box
+ if(t<5.38){const q=palmRise(t);return [q[0],q[1]-19]}
+ if(t<5.89)return dogPass(t);
+ if(t<7.32)return [drive(t)+93*step(t,5.93,6.74),379-86*step(t,6.27,6.98)];
+ if(t<8)return reach([639,293],[752,329],step(t,7.32,7.96),29);
+ if(t<9.6)return reach([752,329],[875,258],step(t,8,9),28);
+ if(t<10.16)return keys(t,[[9.6,875,258,0,0],[10.16,943,237,164,0]]);
+ if(t<cushionedAt){const h=toss(t).hand;return [h[0],h[1]-19]}
+ return place(t)}
+const onDog=t=>{const d=dogPose(t);return [d.dx,335+d.dy]};
+const DROPS=[ // leave, meant to land, settled, offset gone by, carrier, landing angle, resting angle, friction, bounce, reach of the surface
+ {t0:1.81,t1:2.4,t2:3.3,on:onDog,aim:[262,335],a0:-.96,a1:2*PI+.3,rest:2*PI,mu:.9,e:.05,lo:-78,hi:30},
+ {t0:4.65,t1:5.38,t2:6.1,t3:6.9,on:held,a0:.15,a1:2.5*PI-.3,rest:2.5*PI,mu:.8,e:.15,lo:-60,hi:60},
+ {t0:popAt,t1:palmAt,t2:11.3,on:held,aim:[1047,202],a0:PI/2,a1:PI/2-.05,rest:PI/2,mu:1.8,e:.05,lo:-60,hi:60},
+ {t0:releaseAt,t1:caughtAt,t2:13.3,t3:13.85,on:held,a0:PI/2,a1:4*PI+.45,rest:4*PI,mu:1.4,e:.05,lo:-60,hi:60}];
+function simulate(d,from,clk){
+ const S=SPEED[clk],time=clocks[clk].inverse,real=t=>time(t)/S,sceneT=r=>clocks[clk](r*S);
+ const r0=real(d.t0),T=real(d.t1)-r0,end=real(d.t2)-r0,h=1/2400,inertia=28*28/6,aim=d.aim||d.on(d.t1);
+ let x=from[0],y=from[1],a=d.a0,vx=(aim[0]-x)/T,vy=(aim[1]-y)/T-EARTH*T/2,w=(d.a1-a)/T;
+ let s=d.on(d.t0),rows=[],n=Math.ceil(end/h);
+ for(let i=0;i<=n;i++){
+  const t=sceneT(r0+i*h),q=d.on(t),sx=(q[0]-s[0])/h,sy=(q[1]-s[1])/h;s=q;
+  if(i%5===0||i===n)rows.push([t,x,y,a,x-q[0],y-q[1]]);
+  vy+=EARTH*h;
+  if(i*h>T*.6)for(let k=0;k<4;k++)for(let m=0;m<4;m++){
+   const px=m&1?14:-14,py=m&2?14:-14,rx=px*cos(a)-py*sin(a),ry=px*sin(a)+py*cos(a),deep=y+ry-(q[1]+14);
+   if(deep<0||x+rx<q[0]+d.lo||x+rx>q[0]+d.hi)continue;
+   const ux=vx-w*ry-sx,uy=vy+w*rx-sy; // corner velocity relative to the surface
+   if(uy>0){
+    const jn=-(1+(k===0&&uy>90?d.e:0))*uy/(1+rx*rx/inertia);
+    const lim=d.mu*-jn,jt=Math.max(-lim,Math.min(lim,-ux/(1+ry*ry/inertia)));
+    vx+=jt;vy+=jn;w+=(rx*jn-ry*jt)/inertia}
+   if(k===3&&deep>.05)y-=.25*(deep-.05)}
+  x+=vx*h;y+=vy*h;a+=w*h}
+ const z=rows[rows.length-1];d.left={x:z[4],y:z[5],a:z[3]-d.rest,w};
+ return {rows,off:z[4],d}}
+const sims={};
+function drops(){
+ const m=mobile?'phone':'desktop';if(sims[m])return sims[m];
+ clockTime(0);const out=[];
+ out[0]=simulate(DROPS[0],[releaseX,334],m);
+ out[1]=simulate(DROPS[1],backPoint(354,0,.15,out[0].off,335),m);
+ out[2]=simulate(DROPS[2],held(popAt),m);
+ const h=held(releaseAt);out[3]=simulate(DROPS[3],[h[0]+out[2].off,h[1]],m);
+ return sims[m]=out}
+function boxAt(t,arm){
+ if(t<1.81)return {p:arm.pack,a:-.96*ramp(t,1.16,1.65)};
+ if(t>=13.85)return {p:held(t),a:0};
+ const sim=drops();
+ for(let i=0;i<4;i++){const d=DROPS[i],r=sim[i].rows;if(t<d.t0||t>=d.t2)continue;
+  let lo=0,hi=r.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(r[m][0]>t)hi=m;else lo=m}
+  const f=clamp((t-r[lo][0])/(r[hi][0]-r[lo][0]||1)),q=n=>mix(r[lo][n],r[hi][n],f),k=smooth((t-d.t2+.25)/.25),on=d.on(t);
+  return {p:t<d.t1?[q(1),q(2)]:[on[0]+q(4),on[1]+q(5)*(1-k)],a:mix(q(3),d.rest,k)}}
+ if(t<4.01){const on=onDog(t);return {p:[on[0]+sim[0].off,on[1]],a:0}}
+ if(t<4.65){const d=dogPose(t);return {p:backPoint(d.dx,d.dy,kick(t),sim[0].off,335),a:kick(t)}}
+ let x=0;for(let i=1;i<4;i++){const d=DROPS[i];if(i===2?t>=d.t2&&t<releaseAt:t>=d.t2&&t<d.t3)x=sim[i].off*(i===2?1:1-smooth((t-d.t2)/(d.t3-d.t2)))}
+ const c=held(t);return {p:[c[0]+x,c[1]],a:t<releaseAt?PI/2:0}}
 // box contacts: a short damped wobble and a slight squash each time it lands in a hand, on the dog or on the shelf
 function contact(t){let w=0,s=0;for(const [h,a,q] of HITS){const d=t-h;if(d<0||d>.9)continue;const e=Math.exp(-7*d);w+=a*e*sin(23*d);s+=q*Math.exp(-13*d)*cos(29*d)}return {w,s}}
-function render(t){t=clockTime(t);if(mobile)portrait(t);else landscape(t)}
+function render(t){drops();t=clockTime(t);if(mobile)portrait(t);else landscape(t)}
 
 let prevMode;
 return function(time){
 mobile=innerWidth<=900;
-if(prevMode!==mobile){cv.width=(mobile?400:W)*1.5;cv.height=H*1.5;c.setTransform(1.5,0,0,1.5,0,0);prevMode=mobile}
+if(prevMode!==mobile){cv.width=(mobile?400:W)*1.5;cv.height=(H+UP)*1.5;c.setTransform(1.5,0,0,1.5,0,UP*1.5);prevMode=mobile}
 let a=clockTime(time),pb=mobile?parseFloat(getComputedStyle(heroIn).paddingBottom):0;
 let left=mobile?8:Math.max(textX+12,w*.405),bw=w-left-(mobile?8:18),bottom=mobile?h-62:h-84,bh=bottom-(mobile?h-pb+17:40);
 let center=mobile?200:600,scale=Math.min(bw/(mobile?400:1200),bh/(mobile?482:540)),cy=mobile?250:280;
@@ -2415,7 +2468,7 @@ let xx=left+bw/2-center*scale,yy=bottom-bh/2-cy*scale;
 const x0=(cursor.x-xx)/scale,y0=(cursor.y-yy)/scale;
 field.x=x0;field.y=y0;field.r=cursor.r/scale;
 render(time);
-tx.save();tx.beginPath();tx.rect(left,0,bw,h);tx.clip();tx.drawImage(cv,xx,yy,(mobile?400:W)*scale,H*scale);
+tx.save();tx.beginPath();tx.rect(left,0,bw,h);tx.clip();tx.drawImage(cv,xx,yy-UP*scale,(mobile?400:W)*scale,(H+UP)*scale);
 if(cursor.r&&field.hit){tx.fillStyle='#fff';tx.beginPath();tx.arc(cursor.x,cursor.y,cursor.r,0,PI*2);tx.fill()}
 tx.restore();
 }
