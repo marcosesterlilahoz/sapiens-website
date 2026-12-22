@@ -2202,42 +2202,50 @@ function toss(t){
  // Two free flights. Match the wrist velocity to the parcel on both sides of each contact.
  const u=clamp((t-releaseAt)/1.01),v0=(13-.5*gravity*flightB**2)/1.01,v1=(13+.5*gravity*flightB**2)/1.01;
  const z=clamp((t-popAt)/.48),h=.5*gravity*(.48/1.2)**2;
- const [x,y]=keys(t,[[10.16,943,237,164,0],[popAt,1007,207,100,(-5-h)/.48],
- [10.54,1015,202,105,0],[10.76,1037,217,96,-20],[10.87,1048,198,98,0],
- [palmAt,1055,202,100,(h-5)/.48],[11.09,1065,234,0,0],[releaseAt,1082,127,-42/1.01,-440],
- [11.49,1079,112,-33,0],[11.84,1041,182,-64,10],[12.09,1028,155,30,-151],
- [12.26,1039,123,30,0],[caughtAt,1040,140,-42/1.01,v1],[cushionedAt,1034,198,0,0]]);
- const p=z>0&&z<1?[1007+48*z,207-5*z-h*z*(1-z)]:u>0&&u<1?[1082-42*u,127+13*u-.5*gravity*flightB**2*u*(1-u)]:[x,y];
- return {p,hand:[x,y+19],lift:sin(PI*u)**2,sink:5*(ramp(t,9.96,10.22)-ramp(t,10.22,10.59))+21*(ramp(t,10.8,11.1)-ramp(t,11.1,11.45))+13*(ramp(t,12.34,12.69)-ramp(t,12.69,13.16))};
+ const [x,y]=keys(t,[[10.16,903,237,164,0],[popAt,967,207,100,(-5-h)/.48],
+ [10.54,975,202,105,0],[10.76,997,217,96,-20],[10.87,1008,198,98,0],
+ [palmAt,1015,202,100,(h-5)/.48],[11.09,1025,234,0,0],[releaseAt,1042,127,-42/1.01,-440],
+ [11.49,1039,112,-33,0],[11.84,1001,182,-64,10],[12.09,988,155,30,-151],
+ [12.26,999,123,30,0],[caughtAt,1000,140,-42/1.01,v1],[cushionedAt,994,198,0,0]]);
+ const p=z>0&&z<1?[967+48*z,207-5*z-h*z*(1-z)]:u>0&&u<1?[1042-42*u,127+13*u-.5*gravity*flightB**2*u*(1-u)]:[x,y];
+ return {p,hand:[x,y+19],lift:sin(PI*u)**2,sink:5*(ramp(t,9.96,10.22)-ramp(t,10.22,10.59))+21*(ramp(t,10.8,11.1)-ramp(t,11.1,11.45))+13*(ramp(t,12.34,12.69)-smooth((t-12.69)/.17))};
 }
-// Walk to the shelf: two real steps, one foot at a time.
-// Each foot: heel rises while the toe stays down, toe-off, swing with the knee folding, heel strike with the toe up, then it rolls flat.
-// [ankle x before, after, heel up, toe off, heel strike, flat, lift]
-const STEPS={1:[1003,1054,12.7,12.84,13.3,13.42,17],[-1]:[939,983,13.16,13.4,13.86,13.98,19]};
+// Walk to the shelf like a person, legs crossing: the back leg steps through past the front foot, then the front leg steps through and closes.
+// Each step: the heel rises while the toe stays down, toe-off, swing with the knee folding, heel strike with the toe up, then the foot rolls flat.
+// [foot (1 near, -1 far), ankle x before, after, heel up, toe off, heel strike, flat, lift]
+const STEPS=[[-1,899,1050,12.8,12.98,13.4,13.5,20],[1,963,1105,13.34,13.53,13.94,14.04,18]];
 function gait(f,t){
- const [x0,x1,a0,a1,a2,a3,lift]=STEPS[f],up=.52,down=-.3;
+ const mine=STEPS.filter(q=>q[0]===f);let S=mine[0];for(const q of mine)if(t>q[3])S=q;
+ const [,x0,x1,a0,a1,a2,a3,lift]=S,up=.55,down=-.3;
  const turn=(px,py,r,dx,dy)=>[px+dx*cos(r)-dy*sin(r),py+dx*sin(r)+dy*cos(r)];
  const toe=r=>turn(x0+36,490,r,-36,-15),heel=r=>turn(x1-14,490,r,14,-15);
- if(t<=a0)return {a:[x0,475],r:0,u:0};
- if(t<a1){const r=up*smooth((t-a0)/(a1-a0));return {a:toe(r),r,u:0}}
- if(t<a2){const u=(t-a1)/(a2-a1),r=mix(up,down,smooth(u)),A=toe(up),B=heel(down),bump=sin(PI*Math.min(1,u/.92)**.8)**1.4;
-  return {a:[mix(A[0],B[0],smooth(u)),mix(A[1],B[1],u)-lift*bump],r,u}}
- if(t<a3){const r=down*(1-smooth((t-a2)/(a3-a2)));return {a:heel(r),r,u:1}}
- return {a:[x1,475],r:0,u:1}}
+ if(t<=a0)return {a:[x0,475],r:0,u:0,w:1};
+ if(t<a1){const r=up*smooth((t-a0)/(a1-a0));return {a:toe(r),r,u:0,w:1-smooth((t-a1+.05)/.05)}}
+ if(t<a2){const u=(t-a1)/(a2-a1),r=mix(up,down,smooth(u)),A=toe(up),B=heel(down),bump=sin(PI*Math.min(1,u/.9)**.75)**1.3;
+  return {a:[mix(A[0],B[0],smooth(u)),mix(A[1],B[1],u)-lift*bump],r,u,w:smooth((t-a2+.05)/.05)}}
+ if(t<a3){const r=down*(1-smooth((t-a2)/(a3-a2)));return {a:heel(r),r,u:1,w:1}}
+ return {a:[x1,475],r:0,u:1,w:1}}
+// hips: start from rest, cruise, stop over the new stance (one smooth curve, no jerks)
+const hipTravel=t=>{const u=clamp((t-12.78)/1.36);return 134*u*u*u*(10+u*(6*u-15))};
+// hip height from the legs: as high as the supporting legs allow when almost straight, so the hips ride over each stance leg and dip when both feet are down
+function hipLift(t){
+ let y=0;for(let k=-2;k<=2;k++){const T=t+k*.02,cx=938+hipTravel(T);let m=-1e9;
+  const ht=.73+.19*(gait(1,T).a[0]-gait(-1,T).a[0]-64)/150; // the pelvis is turned, as drawn in pro()
+  for(const f of [-1,1]){const G=gait(f,T),dx=G.a[0]-(cx+f*14*cos(ht)),L=mix(200.6,200.2,G.w);m=Math.max(m,G.a[1]-sqrt(Math.max(0,L*L-dx*dx))-f*3*sin(ht))}
+  y+=m}
+ return y/5}
 function walk(t){
- const front=gait(1,t).u,back=gait(-1,t).u;
- // the body moves on steadily, a little faster while both feet are down, and stops over the new stance
- const dx=keys(t,[[12.66,0,0,0,0],[12.95,6,0,35,0],[13.3,22,0,50,0],[13.62,36,0,36,0],[13.9,42,0,12,0],[14.12,43,0,0,0]])[0];
- return {front,back,dx,bob:sin(PI*front)**2+sin(PI*back)**2};
+ const on=smooth((t-12.68)/.32); // from the catch crouch up to an upright walk, and it stays upright
+ return {dx:hipTravel(t),on,hipY:on?hipLift(t):285,lift:on*(on?hipLift(t)-285:0),sway:(gait(1,t).a[0]-gait(-1,t).a[0]-64)/150,bob:0};
 }
 function place(t){
- const {dx,bob}=walk(t);
- const [x,y]=keys(t,[[cushionedAt,1034,198,0,0],[13.15,1053,168,13,0],[13.64,1048,179,-11,0],[14,1034,166,-27,-91],[14.69,1026,57,38,0],[15.03,1067,60,55,18],[15.28,1074,72,0,0]]);
- return [x+dx,y-3*bob]
+ const {dx,lift}=walk(t);
+ const [x,y]=keys(t,[[cushionedAt,994,198,0,0],[13.15,1013,168,13,0],[13.64,1008,179,-11,0],[14,994,166,-27,-91],[14.69,986,57,38,0],[15.03,1027,60,55,18],[15.28,1034,72,0,0]]);
+ return [x+dx,y+.8*lift*(1-smooth((t-14)/.55))]
 }
 function rack(t){
  let f=ramp(t,13.63,14.4);if(!f)return;
- g.save();g.globalAlpha=f;g.translate(-51+12*(1-f),0);
+ g.save();g.globalAlpha=f;g.translate(12*(1-f),0);
  rect(1187,26,8,157,M,2);rect(1137,86,57,8,N,1);
  line([1158,96],[1189,124],5,M);rect(1174,178,21,5,N);g.restore()
 }
@@ -2246,25 +2254,25 @@ const step=ramp;
 rack(t);let raised=ramp(t,13.97,14.75)*(1-ramp(t,15.34,16.14));
 const pulse=(a,b,c)=>step(t,a,b)-step(t,b,c);
 let shot=toss(t),turn=step(t,9.52,10.94),reachIn=pulse(8.08,9.32,10.36);
-let catching=pulse(12.13,12.69,13.27),wind=pulse(10.69,11.09,11.56);
-const {front:stride,back:trail,dx,bob}=walk(t),sway=stride-trail;
+let catching=step(t,12.13,12.69)-smooth((t-12.69)/.17),wind=pulse(10.69,11.09,11.56);
+const {dx,lift,sway,on,hipY}=walk(t);
 let yaw=-.06-1.03*pulse(8.08,9.32,10.68)+1.08*turn-.27*wind-.38*catching-.27*step(t,14,14.74)-.29*sway;
 let hipTurn=-.52*pulse(8.32,9.42,10.55)+.73*step(t,9.74,11.24)-.21*wind-.26*catching+.19*sway;
-let x=978-17*step(t,8.32,9.3)+17*step(t,9.45,10.87)+dx+5*wind-5*shot.lift-4*catching-4*pulse(12.68,12.92,13.27)+4*pulse(13.27,13.64,14.22);
-let y=282+14*reachIn+3*turn+shot.sink+4*wind+3*catching-6.5*bob; // no sinking while walking: the hips rise over the stance leg
+let x=938-17*step(t,8.32,9.3)+17*step(t,9.45,10.87)+dx+5*wind-5*shot.lift-4*catching;
+let y=282+14*reachIn+3*turn+shot.sink+4*wind+3*catching;y=mix(y,hipY,on); // while walking the hips ride over the stance leg, as high as the nearly straight legs allow
 for(let f of [-1,1]){
 const G=gait(f,t);let h=[x+f*14*cos(hipTurn),y+f*3*sin(hipTurn)],foot=G.a,k=ik(h,foot,101,1);
 armor(h,k,18,11,f>0?N:M,f>0);armor(k,foot,13,8,f>0?N:M,true);joint(k,12);oval(...foot,9,9);
 at(...foot,1,()=>{g.rotate(G.r);poly([[-14,-3],[9,-7],[19,2],[36,6],[38,15],[-14,15]]);rect(-10,6,25,4,M)})}
-let lean=-.036-.19*reachIn+.067*pulse(12.67,13.27,14.23)+.048*turn+.086*wind-.10*shot.lift+.05*catching+.105*raised-.12*pulse(13.9,14.42,14.93);
-let center=[x+110*sin(lean),y-121*cos(lean)],roll=-.14*reachIn+.08*turn+.075*wind-.1*shot.lift+.065*catching-.27*raised,width=40*cos(.87*yaw);
+let lean=-.036-.19*reachIn+.067*pulse(12.67,13.27,14.23)+.048*turn+.086*wind-.10*shot.lift+.05*catching+.02*raised; // the torso stays upright at the shelf: the arm does the reaching
+let center=[x+110*sin(lean),y-121*cos(lean)],roll=-.14*reachIn+.08*turn+.075*wind-.1*shot.lift+.065*catching-.06*raised,width=40*cos(.87*yaw);
 function shoulder(f){return [center[0]+width*f,center[1]+f*roll*40]}
 let grasp=step(t,8.12,9.04)*(1-step(t,10.16,10.85)),support=step(t,9.31,10.12);
 let left=reach([x-59-28*turn-16*shot.lift+13*wind+18*catching,y+9-29*turn-17*shot.lift+10*wind+11*catching],[p[0],p[1]-19],grasp,17);
 let right=reach([x+62+17*reachIn,y+3-10*reachIn],[p[0],p[1]+19],support,6);
 // Release the top hand into a follow-through, independent of the departing parcel.
-if(t>10.16)left=keys(t,[[10.16,943,218,164,0],[10.39,966,184,0,0],[10.72,924,222,-99,135],[11.13,909,257,-22,0],[11.62,864,225,-30,-44],[12.01,872,232,55,70],[12.68,915,274,57,26],[13.17,947,286,0,0],[13.64,927,275,-47,-30],[14.24,915,254,0,0],[14.91,919,247,16,0],[16.27,948,275,0,0]]);
-if(t>12.66)left=[left[0]+dx+keys(t,[[12.66,0,0,0,0],[13.28,13,0,0,0],[13.86,-9,0,0,0],[14.35,0,0,0,0]])[0],left[1]-3*bob];
+if(t>10.16)left=keys(t,[[10.16,903,218,164,0],[10.39,926,184,0,0],[10.72,884,222,-99,135],[11.13,869,257,-22,0],[11.62,824,225,-30,-44],[12.01,832,232,55,70],[12.68,875,274,57,26],[13.17,907,286,0,0],[13.64,887,275,-47,-30],[14.24,875,254,0,0],[14.91,879,247,16,0],[16.27,908,275,0,0]]);
+if(t>12.66){const sw=keys(t,[[12.66,0,0,0,0],[12.95,6,0,0,0],[13.4,-30,0,0,0],[13.94,24,0,0,0],[14.45,0,0,0,0]])[0];left=[left[0]+dx+sw,left[1]+lift-.12*Math.abs(sw)]}
 if(t>=10.16)right=shot.hand;
 let sideGrip=ramp(t,13.93,14.45),withdraw=ramp(t,15.34,16.14);
 if(t>=cushionedAt){
@@ -2307,7 +2315,7 @@ poly([[a-width*.54,1],[a+width*.54,1],[a+width*.57,10],[a,27],[a-width*.47,18]],
 rect(a-8,31,16,6,O);rect(-10,-34,22,22,N);
 g.translate(-4*reachIn+5*turn,-55+4*reachIn);
 let look=-.22+.12*pulse(10.23,11.21,12.28)-.18*pulse(13.34,14.25,15.1)-.78*pulse(7.98,8.84,10.23)+step(t,9.68,11.06)*1.19-.53*step(t,15.32,16.12);
-g.rotate(-.30*reachIn+.22*pulse(9.85,10.6,11.6)-.13*turn-.24*pulse(10.21,10.63,10.98)-.58*pulse(11.15,11.84,12.44)+.30*wind+.32*catching-.39*pulse(13.26,14.06,14.84)-.48*raised+.11*pulse(15.27,15.68,16.18));
+g.rotate(-.30*reachIn+.22*pulse(9.85,10.6,11.6)-.13*turn-.24*pulse(10.21,10.63,10.98)-.58*pulse(11.15,11.84,12.44)+.30*wind+.32*catching-.16*pulse(13.26,14.06,14.84)-.24*raised);
 let profile=Math.abs(look);
 oval(0,-8,24,25,N);rect(-23,-14,46,31,N,11);
 poly([[-21,3],[21,3],[15+3*look,20],[8+4*look,26],[-8+4*look,26],[-15+3*look,20]]);
@@ -2361,7 +2369,7 @@ switcher.textContent=mobile?'Desktop preview':'Mobile preview'}
 */const seq=['Industrial arm','Quadruped','Mobile manipulator','Humanoid','Next generation'];
 // Phones: one continuous shot of the same relay. The camera follows the box, so giver and receiver share the frame at every handoff.
 // [scene time, centre x, zoom]
-const CAM=[[0,132,1.05],[.9,140,1.05],[1.75,203,1],[2.45,212,1],[3.35,318,1.16],[4.2,428,1],[5.45,440,1],[6.15,540,1.04],[7,652,.96],[7.65,668,.96],[9.0,850,.97],[10.2,948,.97],[11.2,966,.91],[11.7,972,.84],[12.2,976,.84],[13.2,992,.95],[14.6,1034,.97],[16.65,1034,.97]];
+const CAM=[[0,132,1.05],[.9,140,1.05],[1.75,203,1],[2.45,212,1],[3.35,318,1.16],[4.2,428,1],[5.45,440,1],[6.15,540,1.04],[7,652,.96],[7.65,668,.96],[9.0,850,.97],[10.2,915,.97],[11.2,930,.91],[11.7,935,.84],[12.2,938,.84],[13.2,985,.95],[14.6,1080,.97],[16.65,1080,.97]];
 function camera(t){
 const n=CAM.length;t=Math.max(0,Math.min(CAM[n-1][0],t));let k=0;while(k<n-2&&t>CAM[k+1][0])k++;
 const slope=(a,q)=>(CAM[a+1][q]-CAM[a][q])/(CAM[a+1][0]-CAM[a][0]);
@@ -2418,14 +2426,14 @@ function held(t){ // where the carrying hand wants the centre of the box
  if(t<7.32)return [drive(t)+93*step(t,5.93,6.74),379-86*step(t,6.27,6.98)];
  if(t<8)return reach([639,293],[752,329],step(t,7.32,7.96),29);
  if(t<9.6)return reach([752,329],[875,258],step(t,8,9),28);
- if(t<10.16)return keys(t,[[9.6,875,258,0,0],[10.16,943,237,164,0]]);
+ if(t<10.16)return keys(t,[[9.6,875,258,0,0],[10.16,903,237,164,0]]);
  if(t<cushionedAt){const h=toss(t).hand;return [h[0],h[1]-19]}
  return place(t)}
 const onDog=t=>{const d=dogPose(t);return [d.dx,335+d.dy]};
 const DROPS=[ // leave, meant to land, settled, offset gone by, carrier, landing angle, resting angle, friction, bounce, reach of the surface
  {t0:1.81,t1:2.4,t2:3.3,on:onDog,aim:[262,335],a0:-.96,a1:2*PI+.3,rest:2*PI,mu:.9,e:.05,lo:-78,hi:30},
  {t0:4.65,t1:5.38,t2:6.1,t3:6.9,on:held,a0:.15,a1:2.5*PI-.3,rest:2.5*PI,mu:.8,e:.15,lo:-60,hi:60},
- {t0:popAt,t1:palmAt,t2:11.3,on:held,aim:[1047,202],a0:PI/2,a1:PI/2-.05,rest:PI/2,mu:1.8,e:.05,lo:-60,hi:60},
+ {t0:popAt,t1:palmAt,t2:11.3,on:held,aim:[1007,202],a0:PI/2,a1:PI/2-.05,rest:PI/2,mu:1.8,e:.05,lo:-60,hi:60},
  {t0:releaseAt,t1:caughtAt,t2:13.3,t3:13.85,on:held,a0:PI/2,a1:4*PI+.45,rest:4*PI,mu:1.4,e:.05,lo:-60,hi:60}];
 function simulate(d,from,clk){
  const S=SPEED[clk],time=clocks[clk].inverse,real=t=>time(t)/S,sceneT=r=>clocks[clk](r*S);
