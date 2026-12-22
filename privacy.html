@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Sapiens</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F2F4F8;color:#002663;font:400 15px/1.65 "Geist",system-ui,sans-serif}
+main{max-width:680px;margin:6vh auto;width:calc(100% - 32px);background:#fff;border:1px solid #C3CBDA;border-radius:6px;padding:clamp(24px,5vw,52px)}
+h1{font:500 clamp(28px,4vw,42px)/1.05 "Geist",sans-serif;letter-spacing:-.04em;margin:0 0 20px}h2{font:500 17px/1.3 "Geist",sans-serif;margin:28px 0 6px}p{margin:0 0 12px}a{color:inherit}
+button{height:38px;padding:0 16px;border:1px solid #002663;border-radius:6px;background:#fff;color:#002663;font:500 13px/1 "Geist Mono",monospace;cursor:pointer}
+</style></head><body><main>
+<h1>Privacy</h1>
+<p>We count visits to this website to learn which pages and buttons are useful.</p>
+<h2>What is recorded</h2>
+<p>Google Analytics records the pages and sections viewed, buttons used, time on the page, the site or link you came from, approximate location, and type of device and browser. It uses cookies to recognise a returning browser. We do not learn your name or email from it, and we do not use it for advertising.</p>
+<h2>Who processes it</h2>
+<p>Google processes this data for us. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data from sites that use its services</a>.</p>
+<h2>Your choice</h2>
+<p>If your device is set to a European time zone, nothing is recorded unless you say yes. Anyone can turn it off in this browser:</p>
+<p><button type="button" id="off">Do not count my visits</button> <span id="done" aria-live="polite"></span></p>
+<h2>If you write to us</h2>
+<p>We use your email address and message only to reply to you. You can ask us to delete them.</p>
+<p><a href="/">Back to the website</a></p>
+</main><script>
+document.getElementById('off').addEventListener('click',function(){var ok=true;try{localStorage.setItem('sapiens-visits','no')}catch(e){ok=false}
+document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga/.test(n)){['',location.hostname,'.'+location.hostname].forEach(function(d){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:'')})}});
+document.getElementById('done').textContent=ok?'Done.':'Your browser blocked this setting.'});
+</script></body></html>
